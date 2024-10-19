@@ -22,7 +22,7 @@ class MartTable extends DataTableComponent
 
     public function builder(): Builder{
         return MartItem::query()->select(columns: 'mart_items.id')->where('quantity', '>', 0);
-   }
+    }
 
    public function filters(): array
    {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Jobs\BookingJob;
 use App\Models\Booking;
 use App\Models\Order;
+use App\Models\Transaction;
 use App\Service\PaymentService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -37,6 +38,15 @@ class PaymentController extends Controller
 
              } 
             $booking->save();
+
+            $transaction = Transaction::create([
+                'transaction_no' => 'BO'.rand(1,10000),
+                'user_id' => $booking->user_id,
+                'room_id' => $booking->room_id,
+                'type' => 'booking',
+                'description' => 'Booking for '.$booking->room->name,
+                'amount' => $booking->amount_paid                
+            ]);
 
             //send email
             BookingJob::dispatch($booking);
@@ -72,6 +82,15 @@ class PaymentController extends Controller
             $order->save();
             $order->item->quantity -= $order->quantity;
             $order->item->save();
+            $transaction = Transaction::create([
+                'transaction_no' => 'OR'.rand(0,10000),
+                'user_id' => $order->user_id,
+                'room_id' => $order->room_id,
+                'type' => 'orders',
+                'description' => 'Order for '.$order->item->name,
+                'amount' => $order->amount_paid
+
+            ]);
 
             flash()->success('Order made successfully.');
             return redirect($redirect);

@@ -25,6 +25,7 @@ class Booking extends Component
     public $days = '';
     public function render()
     {
+       
         $rooms = Room::with('type')->where('status','<>', 'booked')->get();
         return view('livewire.guest.booking', compact('rooms'));
     }

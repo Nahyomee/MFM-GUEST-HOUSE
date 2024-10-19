@@ -34,7 +34,15 @@
         </a>
       </li>
       <li class="sidebar-item">
-        <a class="sidebar-link" href="Finance.php" aria-expanded="false">
+        <a class="sidebar-link" href="{{route('guest.orders')}}" wire:navigate aria-expanded="false">
+          <span>
+            <i class="ti ti-list"></i>
+          </span>
+          <span class="hide-menu">Orders</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a class="sidebar-link" href="{{route('guest.transactions')}}" wire:navigate aria-expanded="false">
           <span>
             <i class="ti ti-currency-dollar"></i>
           </span>

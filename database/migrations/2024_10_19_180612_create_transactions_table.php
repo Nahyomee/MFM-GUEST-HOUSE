@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->string('transaction_no');
+            $table->enum('type', ['orders', 'services', 'booking']);
+            $table->decimal('amount', 10,2);
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }

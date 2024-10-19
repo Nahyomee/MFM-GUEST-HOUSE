@@ -9,7 +9,9 @@ use App\Livewire\Admin\Room;
 use App\Livewire\Admin\RoomType;
 use App\Livewire\Admin\Staff;
 use App\Livewire\Guest\MiniMart;
+use App\Livewire\Guest\Orders;
 use App\Livewire\Guest\Rooms;
+use App\Livewire\Guest\Transactions;
 use App\Models\Booking;
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
@@ -23,6 +25,8 @@ Route::middleware(['auth', 'customer', 'verified', 'role:guest'])
 ->prefix('guest')->name('guest.')->group(function(){
     Route::get('rooms', Rooms::class)->name('rooms');
     Route::get('mini-mart', MiniMart::class)->name('mini-mart');
+    Route::get('orders', Orders::class)->name('orders');
+    Route::get('transactions', Transactions::class)->name('transactions');
 
 
 });
@@ -58,6 +62,7 @@ Route::middleware(['auth', 'admin', 'verified', 'role:admin|front desk'])->name(
 });
 
 Route::get('preview-mail', function(){
+    
     $booking = Booking::factory()->for(factory: User::find(1))->make(['room_id' => 1]);
 
     return new \App\Mail\ReservedMail($booking);
