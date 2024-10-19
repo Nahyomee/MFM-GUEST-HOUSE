@@ -12,6 +12,9 @@ use App\Livewire\Guest\MiniMart;
 use App\Livewire\Guest\Orders;
 use App\Livewire\Guest\Rooms;
 use App\Livewire\Guest\Transactions;
+use App\Livewire\Admin\Orders as LivewireOrders;
+use App\Livewire\Admin\Services;
+use App\Livewire\Admin\Transactions as LivewireTransactions;
 use App\Models\Booking;
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
@@ -58,6 +61,9 @@ Route::middleware(['auth', 'admin', 'verified', 'role:admin|front desk'])->name(
    Route::get('rooms', Room::class)->name('rooms');
    Route::get('housekeeping', HouseKeeping::class)->name('housekeeping');
    Route::get('guests', Guests::class)->name('guests');
+   Route::get('orders', LivewireOrders::class)->name('orders');
+    Route::get('transactions', LivewireTransactions::class)->name('transactions');
+    Route::get('services', Services::class)->name('services');
 
 });
 

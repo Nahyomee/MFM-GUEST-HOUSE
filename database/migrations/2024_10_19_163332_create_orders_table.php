@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('amount_paid',8,2);
             $table->string('txref')->nullable();
             $table->enum('status', ['paid', 'unpaid'])->default('unpaid');
-            $table->enum('order_status', ['pending', 'in progress', 'completed'])->default('pending');
+            $table->enum('order_status', ['pending', 'in progress', 'completed', 'cancelled'])->default('pending');
             $table->timestamps();
         });
     }

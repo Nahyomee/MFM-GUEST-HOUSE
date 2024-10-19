@@ -63,9 +63,38 @@
           <span class="hide-menu">Mini Mart</span>
         </a>
       </li>
-  
       <li class="sidebar-item">
-        <a class="sidebar-link" href="Finance.php" aria-expanded="false">
+        <a class="sidebar-link" href="{{route('admin.services')}}" wire:navigate aria-expanded="false">
+          <span>
+            <i class="ti ti-gear"></i>
+          </span>
+          <span class="hide-menu">Services</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a class="sidebar-link has-arrow" href="javascript:void(0)" aria-expanded="false">
+          <span>
+            <i class="ti ti-list"></i>
+          </span>
+          <span class="hide-menu">Orders</span>
+        </a>
+        <ul aria-expanded="false" class="collapse first-level">
+          <li class="sidebar-item">
+            <a href="{{route('admin.orders')}}" wire:navigate class="sidebar-link">
+              <i class="ti ti-aperture"></i>
+              <span class="hide-menu">Items</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="{{route('admin.rooms')}}" wire:navigate class="sidebar-link">
+              <i class="ti ti-plus"></i>
+              <span class="hide-menu">Services</span>
+            </a>
+          </li>
+        </ul>
+      </li> 
+      <li class="sidebar-item">
+        <a class="sidebar-link" href="{{route('admin.transactions')}}" wire:navigate aria-expanded="false">
           <span>
             <i class="ti ti-currency-dollar"></i>
           </span>

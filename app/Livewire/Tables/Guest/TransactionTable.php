@@ -13,10 +13,16 @@ class TransactionTable extends DataTableComponent
 {
     protected $model = Transaction::class;
 
+    public $user;
+
     public function configure(): void
     {
         $this->setPrimaryKey('id');
         $this->setPerPageAccepted([10, 25, 50, 100]);
+    }
+
+    public function builder(): Builder{
+        return Transaction::query()->select(columns:[ 'transactions.id'])->where('user_id', $this->user);
     }
 
     public function filters(): array

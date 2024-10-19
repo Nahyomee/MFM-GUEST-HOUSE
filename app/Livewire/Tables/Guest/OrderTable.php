@@ -63,7 +63,7 @@ class OrderTable extends DataTableComponent
                     fn($val, $row, Column $col) => Number::currency($row->amount_paid, 'NGN')
                 )
                 ->sortable(),
-            Column::make("Order status", "order_status")
+            Column::make("Status", "order_status")
                 ->label(
                     function($row, Column $column) {
                         if($row->order_status == 'pending'){
