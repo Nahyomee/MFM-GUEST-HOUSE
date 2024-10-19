@@ -108,7 +108,7 @@ class BookedTable extends DataTableComponent
                         if($row->booked_status == 'checked-in'){
                             //check if the check out date has reached
                             $status = '<span class="mb-1 badge rounded-pill  bg-success-subtle text-dark">Checked In</span>';
-                            if(Carbon::today()->toDateString() == Carbon::parse($row->check_out)->toDateString()){
+                            if(Carbon::today()->toDateString() >= Carbon::parse($row->check_out)->toDateString()){
                                 $status = '<span class="mb-1 badge rounded-pill  bg-danger-subtle text-danger">Due Out</span>';
                             }
                         }elseif($row->booked_status == 'pending'){

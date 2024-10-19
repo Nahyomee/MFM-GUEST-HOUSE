@@ -305,7 +305,7 @@ class Booking extends Component
             $days = $check_in->diffInDays($check_out);
            // dd($days);
             if($days > 0){
-                $this->days = " ($days days)";
+                $this->days = " ($days nights)";
 
                 //check if room has been chosen
                 $room = $this->form->room;
@@ -357,7 +357,7 @@ class Booking extends Component
             $days = $check_in->diffInDays($check_out);
            // dd($days);
             if($days > 0){
-                $this->days = " ($days days)";
+                $this->days = " ($days nights)";
 
                 //check if room has been chosen
                 $room = $this->form->room;

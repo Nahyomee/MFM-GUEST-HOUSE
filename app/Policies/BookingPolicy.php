@@ -21,7 +21,8 @@ class BookingPolicy
      */
     public function view(User $user, Booking $booking): bool
     {
-        return $user->hasAnyRole('admin', 'front desk') || $user->id == $booking->user_id;
+        return $user->hasAnyRole('admin', 'front desk') || (
+            $user->id == $booking->user_id && $booking->booked_status = 'checked-in');
     }
 
     /**
@@ -37,7 +38,7 @@ class BookingPolicy
      */
     public function update(User $user, Booking $booking): bool
     {
-        return $user != null && $user->hasAnyRole('admin', 'front desk');
+        return $user != null &&($user->hasAnyRole('admin', 'front desk') || $user->id == $booking->user_id);
 
     }
 

@@ -11,4 +11,9 @@ class MartItem extends Model
     use HasFactory;
 
     protected $fillable = [ 'name', 'description', 'quantity', 'price', 'image'];
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'item_id');
+    }
 }

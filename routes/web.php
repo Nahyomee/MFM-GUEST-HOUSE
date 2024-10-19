@@ -8,6 +8,8 @@ use App\Livewire\Admin\MartItem;
 use App\Livewire\Admin\Room;
 use App\Livewire\Admin\RoomType;
 use App\Livewire\Admin\Staff;
+use App\Livewire\Guest\MiniMart;
+use App\Livewire\Guest\Rooms;
 use App\Models\Booking;
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
@@ -15,9 +17,17 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('index');
 
-Route::view('dashboard', 'dashboard')
-    ->middleware(['auth', 'customer', 'verified'])
-    ->name('dashboard');
+Route::view('guest/dashboard', 'guest.dashboard')->middleware(['auth', 'customer', 'verified', 'role:guest'])
+->name('dashboard');
+Route::middleware(['auth', 'customer', 'verified', 'role:guest'])
+->prefix('guest')->name('guest.')->group(function(){
+    Route::get('rooms', Rooms::class)->name('rooms');
+    Route::get('mini-mart', MiniMart::class)->name('mini-mart');
+
+
+});
+
+
 
 Route::view('profile', 'profile')
     ->middleware(['auth'])
@@ -28,6 +38,7 @@ require __DIR__.'/auth.php';
 Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('booking-payment/{booking}/{redirect}', [PaymentController::class, 'saveBookingPayment'])->name('booking.payment');
+    Route::get('order-payment/{order}/{redirect}', [PaymentController::class, 'saveOrderPayment'])->name('order.payment');
 });
 
 Route::middleware(['auth', 'admin', 'verified', 'role:admin|front desk'])->name('admin.')

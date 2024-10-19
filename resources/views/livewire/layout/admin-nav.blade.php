@@ -1,21 +1,3 @@
-<?php
-
-use App\Livewire\Actions\Logout;
-use Livewire\Volt\Component;
-
-new class extends Component
-{
-    /**
-     * Log the current user out of the application.
-     */
-    public function logout(Logout $logout): void
-    {
-        $logout();
-
-        $this->redirect('/', navigate: true);
-    }
-}; ?>
-
 <nav class="sidebar-nav scroll-sidebar" data-simplebar>
     <ul id="sidebarnav">
     
@@ -81,6 +63,17 @@ new class extends Component
           <span class="hide-menu">Mini Mart</span>
         </a>
       </li>
+  
+      <li class="sidebar-item">
+        <a class="sidebar-link" href="Finance.php" aria-expanded="false">
+          <span>
+            <i class="ti ti-currency-dollar"></i>
+          </span>
+          <span class="hide-menu">Finance</span>
+        </a>
+      </li>
+
+      @role('admin')
       <li class="sidebar-item">
         <a class="sidebar-link" href="{{route('admin.staff')}}" wire:navigate aria-expanded="false">
           <span>
@@ -90,15 +83,6 @@ new class extends Component
         </a>
       </li>
       <li class="sidebar-item">
-        <a class="sidebar-link" href="Finance.php" aria-expanded="false">
-          <span>
-            <i class="ti ti-currency-dollar"></i>
-          </span>
-          <span class="hide-menu">Finance</span>
-        </a>
-      </li>
-      
-      <li class="sidebar-item">
         <a class="sidebar-link" href="{{route('admin.addadmin')}}" wire:navigate aria-expanded="false">
           <span>
             <i class="ti ti-user"></i>
@@ -106,6 +90,7 @@ new class extends Component
           <span class="hide-menu">Add admin</span>
         </a>
       </li>
+      @endrole  
       <li class="sidebar-item">
         <a class="sidebar-link" href="#" aria-expanded="false">
           <span>

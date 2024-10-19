@@ -30,6 +30,11 @@ class Room extends Model
     {
         return $this->hasMany(Booking::class);
     }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
     
      /**
      * Scope a query to only include available rooms.
@@ -47,9 +52,9 @@ class Room extends Model
         $query->whereIn('status', ['booked']);
     }
 
-    public function isAvailable($startDate, $endDate)
+    public function isAvailable($startDate, $endDate, $user=null)
     {
-        return !Booking::where('room_id', $this->id)
+        $query = Booking::where('room_id', $this->id)
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->whereBetween('check_in', [$startDate, $endDate])
                         ->orWhereBetween('check_out', [$startDate, $endDate])
@@ -57,8 +62,11 @@ class Room extends Model
                             $query->where('check_in', '<=', $startDate)
                                 ->where('check_out', '>=', $endDate);
                         });
-            })
-            ->exists();
+            });
+        if ($user) {
+            $query = $query->where('user_id', '<>', $user);
+        }
+        return !$query->exists();
     }
 
     public function getBookings($startDate, $endDate)

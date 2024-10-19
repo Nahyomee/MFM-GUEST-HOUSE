@@ -32,6 +32,10 @@ class Booking extends Model
         return $prefix . str_pad($this->id, 8, '0', STR_PAD_LEFT); // Pad ID with leading zeros
     }
 
+    public function getNightsAttribute() {
+        return Carbon::parse($this->check_in)->diffInDays(Carbon::parse($this->check_out));
+    }
+
     public function scopeTodayCheckIn(Builder $query)
     {
         return $query->whereDate('check_in', Carbon::today()->toDateString());

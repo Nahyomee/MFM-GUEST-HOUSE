@@ -7,8 +7,6 @@ use Livewire\Component;
 
 class Rooms extends Component
 {
-    public $availableRoom = 0;
-    public $occupied = 0;
     public function render()
     {
         //available rooms

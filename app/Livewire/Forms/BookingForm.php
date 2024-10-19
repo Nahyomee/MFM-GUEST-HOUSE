@@ -7,7 +7,6 @@ use App\Models\Booking;
 use App\Models\Room;
 use App\Models\User;
 use App\Service\PaymentService;
-use Carbon\Carbon;
 use Closure;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Crypt;
@@ -153,6 +152,10 @@ class BookingForm extends Form
                 $user->delete();
                 return false;
             }
+
+        }else{
+            $this->message = 'Error creating user. Try again later.';
+            return false;
 
         }
 
