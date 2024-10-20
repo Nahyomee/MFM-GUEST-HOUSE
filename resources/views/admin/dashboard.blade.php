@@ -24,17 +24,8 @@
                     <div class="card w-100">
                         <div class="card-body">
                             <h5 class="card-title fw-semibold">Customers feedback</h5>
-                            <?php for($i=0; $i<5; $i++){?>
-                            <div class="mt-9 py-6 d-flex align-items-center">                        
-                                <div class="ms-3">
-                                    <h6 class="mb-0 fw-semibold">Mark</h6>
-                                    <span class="fs-3">Great Staffs.</span>
-                                </div>
-                                <div class="ms-auto">
-                                    <span class="fs-2">R023</span>
-                                </div>
-                            </div>
-                            <?php } ?>
+                            <livewire:admin.dashboard.reviews>
+
                         </div>
                     </div>
                 </div>

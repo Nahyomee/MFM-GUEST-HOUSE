@@ -19,23 +19,15 @@
         <livewire:guest.dashboard.rooms>
 
         <div class="row">
-            <livewire:guest.dashboard.review>
+        
+         <livewire:guest.dashboard.review>
 
             <div class="col-lg-4 d-flex align-items-stretch">
                 <div class="card w-100">
                     <div class="card-body">
                         <h5 class="card-title fw-bold">Extra Services</h5>
-                        @php
-                          $someServices = \App\Models\Service::limit(4)->get();
-                        @endphp
-                        @foreach($someServices as $s)
-                        <div class="mt-9 py-6 d-flex align-items-center">                        
-                            <div class="ms-3">
-                                <h6 class="mb-0 fw-semibold">{{$s->name}}</h6>
-                                <span class="fs-3">₦{{number_format($s->price,2)}}</span>
-                            </div>
-                        </div>
-                        @endforeach
+                        <livewire:guest.dashboard.services>
+                        
                     </div>
                 </div>
             </div>
