@@ -18,9 +18,9 @@
         </a>
       </li>      
       <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('admin.housekeeping')}}" wire:navigate aria-expanded="false">
+        <a class="sidebar-link" href="{{route('guest.requests')}}" wire:navigate aria-expanded="false">
           <span>
-            <i class="ti ti-wash"></i>
+            <i class="ti ti-send"></i>
           </span>
           <span class="hide-menu">Requests</span>
         </a>
@@ -47,6 +47,14 @@
             <i class="ti ti-currency-dollar"></i>
           </span>
           <span class="hide-menu">Transactions</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a class="sidebar-link" href="{{route('guest.reviews')}}" wire:navigate aria-expanded="false">
+          <span>
+            <i class="ti ti-check"></i>
+          </span>
+          <span class="hide-menu">Reviews</span>
         </a>
       </li>
       <li class="sidebar-item">

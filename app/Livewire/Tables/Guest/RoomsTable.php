@@ -77,7 +77,11 @@ class RoomsTable extends DataTableComponent
                             $status = '<span class="mb-1 badge rounded-pill  bg-success-subtle text-dark">Checked In</span>';
                            
                         }elseif($row->booked_status == 'pending'){
-                            $status = '<span class="mb-1 badge rounded-pill  bg-warning-subtle text-warning">Pending</span>';
+                            if($row->status == 'reserved'){
+                                $status = '<span class="mb-1 badge rounded-pill  bg-warning-subtle text-warning">Reserved</span>';
+                            }else{
+                                $status = '<span class="mb-1 badge rounded-pill  bg-warning-subtle text-warning">Pending</span>';
+                            }
                         }
                         elseif($row->booked_status == 'cancelled'){
                             $status = '<span class="mb-1 badge rounded-pill  bg-primary-subtle text-danger">Cancelled</span>';
@@ -124,23 +128,7 @@ class RoomsTable extends DataTableComponent
                                 </li>
                                     </ul>
                                 </div>';
-                        }elseif($row->booked_status == 'checked-in'){
-                            $actions = '
-                                <div class="dropdown dropstart">
-                                <a href="javascript:void(0)" class="text-muted" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="ti ti-dots-vertical fs-6"></i>
-                                </a>
-                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                 
-                                <li>
-                                    <a class="dropdown-item d-flex align-items-center gap-3">
-                                    <i class="fs-4 ti ti-eye"></i>View
-                                    </a>
-                                </li>
-                                    </ul>
-                                </div>';
                         }
-                       
                         return $actions;
                     })
                 ->html(),

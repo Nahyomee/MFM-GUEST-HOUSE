@@ -16,12 +16,15 @@ class Statistics extends Component
 
     public function render()
     {
-        $this->booking = Booking::where('user_id', auth()->user()->id)
-            ->where('status', 'booked')->whereIn('booked_status', ['checked-in', 'pending'])
+        $booking = Booking::where('user_id', auth()->user()->id)
+            ->where('status', 'booked')->where('booked_status',  'pending')
             ->orderBy('check_in')->first();
         $today = Carbon::today();
-        $this->checkIn = $today->diffInDays(Carbon::parse($this->booking->check_in));
-        $this->checkOut = $today->diffInDays(Carbon::parse($this->booking->check_out));
+        $this->checkIn = $today->diffInDays(Carbon::parse($booking->check_in));        
+        $booking = Booking::where('user_id', auth()->user()->id)
+        ->where('status', 'booked')->where('booked_status',  'checked-in')
+        ->orderBy('check_in')->first();
+        $this->checkOut = $today->diffInDays(Carbon::parse($booking->check_out));
         return view('livewire.guest.dashboard.statistics');
     }
 }

@@ -11,7 +11,7 @@
                       </div>
                       <div class="ms-3 align-self-center">
                         <h4 class="mb-0 fs-5">Days to</h4>
-                        <span class="text-indigo fw-bold">Check-in</span>
+                        <span class="text-indigo fw-bold">Next Check-in</span>
                       </div>
                       <div class="ms-3 align-self-right">
                         <h2 class="fs-7 mb-0 fw-bold">{{$checkIn}}</h2>

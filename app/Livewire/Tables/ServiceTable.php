@@ -5,6 +5,7 @@ namespace App\Livewire\Tables;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
 use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\Service;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Number;
 
 class ServiceTable extends DataTableComponent
@@ -15,6 +16,11 @@ class ServiceTable extends DataTableComponent
     {
         $this->setPrimaryKey('id');
         $this->setPerPageAccepted([10,25,50,100]);
+    }
+
+    public function builder(): Builder
+    {
+        return Service::query()->select('services.id');
     }
 
     public function columns(): array

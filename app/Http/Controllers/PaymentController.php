@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Jobs\BookingJob;
 use App\Models\Booking;
 use App\Models\Order;
+use App\Models\Request as ModelsRequest;
+use App\Models\Service;
 use App\Models\Transaction;
 use App\Service\PaymentService;
 use Carbon\Carbon;
@@ -89,6 +91,46 @@ class PaymentController extends Controller
                 'type' => 'orders',
                 'description' => 'Order for '.$order->item->name,
                 'amount' => $order->amount_paid
+
+            ]);
+
+            flash()->success('Order made successfully.');
+            return redirect($redirect);
+
+        }
+        elseif ($status ==  'cancelled'){
+            flash()->warning('Transaction cancelled by user.');
+            return redirect($redirect);
+        }
+        else{
+            flash()->error('Transaction failed.');
+            return redirect($redirect);
+        }
+    }
+
+    public function saveServicePayment(Request $request, ModelsRequest $service, $redirect) {
+        $redirect = Crypt::decrypt( $redirect );
+        $status = $request->status;
+
+        //if payment is successful
+        if ($status ==  'successful') {
+        
+            $paymentService = new PaymentService();
+            $data = $paymentService->verifyTransaction($request->tx_ref);
+
+            //check txref in db and update status
+            $txref = $data['data']['tx_ref'];
+            $request = ModelsRequest::where('txref', $txref)->first();
+            $request->status = 'paid';
+            $request->order_status = 'pending';
+            $request->save();
+            $transaction = Transaction::create([
+                'transaction_no' => 'SE'.rand(0,10000),
+                'user_id' => $request->user_id,
+                'room_id' => $request->room_id,
+                'type' => 'services',
+                'description' => 'Request for '.$request->service->name,
+                'amount' => $request->amount_paid
 
             ]);
 

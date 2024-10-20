@@ -149,6 +149,8 @@
     {{$slot}}
       
       <livewire:guest.booking>
+      
+      <livewire:guest.dashboard.request>
 
 
  <script src="{{asset('assets/js/vendor.min.js')}}"></script>

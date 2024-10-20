@@ -8,7 +8,7 @@
               <li class="nav-item ms-auto">
                     <a href="javascript:void(0)" class="btn btn-primary"  onclick="book()">Book room</a>
                     <a href="javascript:void(0)" class="btn btn-primary"  onclick="reserve()">Reserve room</a>
-                    <a href="javascript:void(0)" class="btn btn-primary"  onclick="book()">Request</a>
+                    <a href="javascript:void(0)" class="btn btn-primary"  onclick="requestService()">Request</a>
              </li>
               
           </ul>
@@ -19,23 +19,23 @@
         <livewire:guest.dashboard.rooms>
 
         <div class="row">
-            <livewire:admin.dashboard.occupancy-statistics>
+            <livewire:guest.dashboard.review>
 
             <div class="col-lg-4 d-flex align-items-stretch">
                 <div class="card w-100">
                     <div class="card-body">
                         <h5 class="card-title fw-bold">Extra Services</h5>
-                        <?php for($i=0; $i<5; $i++){?>
+                        @php
+                          $someServices = \App\Models\Service::limit(4)->get();
+                        @endphp
+                        @foreach($someServices as $s)
                         <div class="mt-9 py-6 d-flex align-items-center">                        
                             <div class="ms-3">
-                                <h6 class="mb-0 fw-semibold">Mark</h6>
-                                <span class="fs-3">Great Staffs.</span>
-                            </div>
-                            <div class="ms-auto">
-                                <span class="fs-2">R023</span>
+                                <h6 class="mb-0 fw-semibold">{{$s->name}}</h6>
+                                <span class="fs-3">₦{{number_format($s->price,2)}}</span>
                             </div>
                         </div>
-                        <?php } ?>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -48,7 +48,7 @@
           </div>
           <div class="card-body">
 
-            <livewire:tables.reserved-table  theme="bootstrap-4" status="latest">
+            <livewire:tables.guest.transaction-table  theme="bootstrap-4" status="latest">
           </div>
          </div>
       </div>
@@ -60,6 +60,9 @@
           }
           function reserve(){
             Livewire.dispatch('reserve-room')
+          }
+          function requestService(){
+            Livewire.dispatch('make-request')
           }
         </script>
       @endpush

@@ -15,6 +15,9 @@ use App\Livewire\Guest\Transactions;
 use App\Livewire\Admin\Orders as LivewireOrders;
 use App\Livewire\Admin\Services;
 use App\Livewire\Admin\Transactions as LivewireTransactions;
+use App\Livewire\Guest\Request;
+use App\Livewire\Guest\Review;
+use App\Livewire\Guest\Services as GuestServices;
 use App\Models\Booking;
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
@@ -30,6 +33,10 @@ Route::middleware(['auth', 'customer', 'verified', 'role:guest'])
     Route::get('mini-mart', MiniMart::class)->name('mini-mart');
     Route::get('orders', Orders::class)->name('orders');
     Route::get('transactions', Transactions::class)->name('transactions');
+    Route::get('services', GuestServices::class)->name('services');
+    Route::get('requests', Request::class)->name('requests');
+    Route::get('reviews', Review::class)->name('reviews');
+
 
 
 });
@@ -46,6 +53,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('booking-payment/{booking}/{redirect}', [PaymentController::class, 'saveBookingPayment'])->name('booking.payment');
     Route::get('order-payment/{order}/{redirect}', [PaymentController::class, 'saveOrderPayment'])->name('order.payment');
+    Route::get('service-payment/{service}/{redirect}', [PaymentController::class, 'saveServicePayment'])->name('service.payment');
 });
 
 Route::middleware(['auth', 'admin', 'verified', 'role:admin|front desk'])->name('admin.')
