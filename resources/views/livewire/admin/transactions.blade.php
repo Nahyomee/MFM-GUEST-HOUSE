@@ -55,7 +55,7 @@
 
          <div class="card">
           <div class="card-header">
-            <h5 class="card-title">Latest reservations</h5>
+            <h5 class="card-title">Latest transactions</h5>
 
           </div>
           <div class="card-body">
