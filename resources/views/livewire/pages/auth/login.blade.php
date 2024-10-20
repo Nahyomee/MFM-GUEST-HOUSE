@@ -42,8 +42,8 @@ new #[Layout('layouts.guest')] class extends Component
             <!-- Email Address -->
             <div class="mb-3">
                 <label for="exampleInputEmail1" class="form-label">Email</label>
-                <input wire:model="email" id="email" class="form-control" type="email" name="email" required autocomplete="username" />
-                @error('email')
+                <input wire:model="form.email" id="email" class="form-control" type="email" name="email" required autocomplete="username" />
+                @error('form.email')
                     <div class="invalid-feedback">{{$message}}</div>
                 @enderror
             </div>
@@ -52,12 +52,12 @@ new #[Layout('layouts.guest')] class extends Component
             <div class="mb-3">
                 <label for="exampleInputEmail1" class="form-label">Password</label>
 
-                <input wire:model="password" id="password" class="form-control"
+                <input wire:model="form.password" id="password" class="form-control"
                                 type="password"
                                 name="password"
                                 required autocomplete="new-password" />
 
-                @error('password')
+                @error('form.password')
                     <div class="invalid-feedback">{{$message}}</div>
                 @enderror
             </div>
@@ -68,8 +68,10 @@ new #[Layout('layouts.guest')] class extends Component
             @if (Route::has('password.request'))
 
                 <p class="fs-4 mb-0 text-dark">Forgot Password?</p>
-                <a class="text-primary fw-medium ms-2" href="{{ route('password.request') }}" wire:navigate>Sign In</a>
+                <a class="text-primary fw-medium ms-2" href="{{ route('password.request') }}" wire:navigate>Forgot Password</a>
            @endif
+           <p class="fs-4 mb-0 text-dark">Don't have an account?</p>
+           <a class="text-primary fw-medium ms-2" href="{{ route('register') }}" wire:navigate>Register</a>
             </div>
         </form>
       </div>
