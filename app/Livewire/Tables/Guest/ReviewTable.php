@@ -23,6 +23,7 @@ class ReviewTable extends DataTableComponent
     public function builder(): Builder{
         return Review::query()->select(columns:[ 'reviews.id'])->where('user_id', $this->user);
     }
+
     public function columns(): array
     {
         return [
@@ -32,13 +33,12 @@ class ReviewTable extends DataTableComponent
                 ->sortable(),
             Column::make("Description", "description")
                 ->sortable(),
-            Column::make("Created at", "created_at")
+            Column::make("Date", "created_at")
                 ->sortable(),
             Column::make("")
                 ->label(
                     function($row, Column $column) {
-                        $actions = '';
-                            $actions = '
+                        return '
                                 <div class="dropdown dropstart">
                                 <a href="javascript:void(0)" class="text-muted" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="ti ti-dots-vertical fs-6"></i>
@@ -59,7 +59,6 @@ class ReviewTable extends DataTableComponent
                                 </li>
                                     </ul>
                                 </div>';
-                        return $actions;
                     })
                 ->html(),
         ];

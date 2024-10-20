@@ -40,6 +40,7 @@ class Request extends Component
         $this->authorize('create', ModelsRequest::class);
         if($this->form->store()){
             flash()->success('Request made.');
+            $this->dispatch('refresh-statistics');
         }else{
             flash()->error($this->form->message);
             $this->reset();

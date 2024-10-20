@@ -66,7 +66,7 @@
       <li class="sidebar-item">
         <a class="sidebar-link" href="{{route('admin.services')}}" wire:navigate aria-expanded="false">
           <span>
-            <i class="ti ti-gear"></i>
+            <i class="ti ti-door"></i>
           </span>
           <span class="hide-menu">Services</span>
         </a>
@@ -86,9 +86,9 @@
             </a>
           </li>
           <li class="sidebar-item">
-            <a href="{{route('admin.rooms')}}" wire:navigate class="sidebar-link">
+            <a href="{{route('admin.requests')}}" wire:navigate class="sidebar-link">
               <i class="ti ti-plus"></i>
-              <span class="hide-menu">Services</span>
+              <span class="hide-menu">Requests</span>
             </a>
           </li>
         </ul>
@@ -101,7 +101,14 @@
           <span class="hide-menu">Finance</span>
         </a>
       </li>
-
+      <li class="sidebar-item">
+        <a class="sidebar-link" href="{{route('admin.reviews')}}" wire:navigate aria-expanded="false">
+          <span>
+            <i class="ti ti-clipboard-text"></i>
+          </span>
+          <span class="hide-menu">Reviews</span>
+        </a>
+      </li>
       @role('admin')
       <li class="sidebar-item">
         <a class="sidebar-link" href="{{route('admin.staff')}}" wire:navigate aria-expanded="false">
