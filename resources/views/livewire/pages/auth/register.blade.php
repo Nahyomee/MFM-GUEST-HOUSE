@@ -10,7 +10,7 @@ use Livewire\Volt\Component;
 use Livewire\Attributes\Title;
 
 
-new #[Layout('layouts.guest')] class extends Component
+new #[Layout('layouts.auth')] class extends Component
 {
     public string $name = '';
     public string $email = '';

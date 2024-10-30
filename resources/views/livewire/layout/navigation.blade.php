@@ -2,7 +2,7 @@
     <ul id="sidebarnav">
     
       <li class="sidebar-item mt-4">
-        <a class="sidebar-link" href="{{ route('dashboard') }}" wire:navigate  aria-expanded="false">
+        <a class="sidebar-link" href="{{ route('dashboard') }}"  aria-expanded="false">
           <span>
             <i class="ti ti-aperture"></i>
           </span>
@@ -10,7 +10,7 @@
         </a>
       </li>
       <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('guest.rooms')}}" wire:navigate aria-expanded="false">
+        <a class="sidebar-link" href="{{route('guest.rooms')}}" aria-expanded="false">
           <span>
             <i class="ti ti-bed"></i>
           </span>
@@ -18,7 +18,7 @@
         </a>
       </li>      
       <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('guest.requests')}}" wire:navigate aria-expanded="false">
+        <a class="sidebar-link" href="{{route('guest.requests')}}" aria-expanded="false">
           <span>
             <i class="ti ti-send"></i>
           </span>
@@ -26,7 +26,7 @@
         </a>
       </li>
       <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('guest.mini-mart')}}" wire:navigate aria-expanded="false">
+        <a class="sidebar-link" href="{{route('guest.mini-mart')}}" aria-expanded="false">
           <span>
             <i class="ti ti-shopping-cart"></i>
           </span>
@@ -34,7 +34,7 @@
         </a>
       </li>
       <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('guest.orders')}}" wire:navigate aria-expanded="false">
+        <a class="sidebar-link" href="{{route('guest.orders')}}" aria-expanded="false">
           <span>
             <i class="ti ti-list"></i>
           </span>
@@ -42,7 +42,7 @@
         </a>
       </li>
       <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('guest.transactions')}}" wire:navigate aria-expanded="false">
+        <a class="sidebar-link" href="{{route('guest.transactions')}}" aria-expanded="false">
           <span>
             <i class="ti ti-currency-dollar"></i>
           </span>
@@ -50,7 +50,7 @@
         </a>
       </li>
       <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('guest.reviews')}}" wire:navigate aria-expanded="false">
+        <a class="sidebar-link" href="{{route('guest.reviews')}}" aria-expanded="false">
           <span>
             <i class="ti ti-check"></i>
           </span>

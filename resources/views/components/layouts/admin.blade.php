@@ -15,6 +15,12 @@
   <link rel="stylesheet" href="{{asset('assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min.css')}}" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
  
+  <script src="{{asset('assets/js/vendor.min.js')}}"></script>
+  <!-- Import Js Files -->
+  <script src="{{asset('assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
+  <script src="{{asset('assets/libs/simplebar/dist/simplebar.min.js')}}"></script>
+ 
+
 </head>
 
 <body>
@@ -151,17 +157,18 @@
       <livewire:admin.booking>
 
 
- <script src="{{asset('assets/js/vendor.min.js')}}"></script>
-  <!-- Import Js Files -->
-  <script src="{{asset('assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
-  <script src="{{asset('assets/libs/simplebar/dist/simplebar.min.js')}}"></script>
-  <script src="{{asset('assets/js/theme/app.init.js')}}"></script>
-  <script src="{{asset('assets/js/theme/theme.js')}}"></script>
-  <script src="{{asset('assets/js/theme/app.min.js')}}"></script>
-  <script src="{{asset('assets/js/theme/sidebarmenu.js')}}"></script> 
-
+      <script src="{{asset('assets/js/theme/app.init.js')}}"></script>
+      <script src="{{asset('assets/js/theme/theme.js')}}"></script>
+      <script src="{{asset('assets/js/theme/app.min.js')}}" ></script>
+      <script src="{{asset('assets/js/theme/sidebarmenu.js')}}"></script> 
   <!-- solar icons -->
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+  <script>
+    document.addEventListener('livewire:navigated', function () {
+      //redo the js for sidebar menu
+
+    })
+  </script>
   @stack('scripts')
 </body>
 

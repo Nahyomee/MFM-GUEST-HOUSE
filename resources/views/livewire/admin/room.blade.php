@@ -180,7 +180,6 @@
         </div>
         <div class="modal-body">
           <form wire:submit='updateRoom' class="mt-3 form-horizontal">
-            {{$errors}}
             <div class="mb-3">
                 <label for="formFileMultiple" class="form-label">Choose Image(s)</label>
                 <input wire:model='form.images' class="form-control  @error('form.images') is-invalid @enderror" type="file" id="formFileMultiple" multiple accept="image/png, image/jpeg, image/webp" >
