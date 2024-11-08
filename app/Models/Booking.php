@@ -45,4 +45,19 @@ class Booking extends Model
     {
         return $query->whereDate('check_out', Carbon::today()->toDateString());
     }
+
+    public function scopeUnavailableRooms(Builder $query, $startDate, $endDate)
+    {
+        //check also for hostel type
+        $rooms = Room::whereHas('type', function (Builder $query1) {
+            $query1->where('name', 'like', 'hostel');
+        })->pluck('id')->toArray();
+        $query = $query->whereBetween('check_in', [$startDate, $endDate])
+                        ->orWhereBetween('check_out', [$startDate, $endDate])
+                        ->orWhere(function ($query) use ($startDate, $endDate) {
+                            $query->where('check_in', '<=', $startDate)
+                                ->where('check_out', '>=', $endDate);
+                        });
+        return $query->pluck('room_id')->toArray();
+    }
 }

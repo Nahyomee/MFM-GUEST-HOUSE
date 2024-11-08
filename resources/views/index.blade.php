@@ -25,47 +25,7 @@ Index
 <div class="hotel-booking-form-1 gray-bg">
     <div class="auto-container">
         <div class="hotel-booking-form-1-wrap">
-            <form class="hotel-booking-form-1-form flex-grow-1 d-flex align-items-end">
-                <div class="form-group">
-                    <p class="hotel-booking-form-1-label text-lg-center">Check - in:</p>
-                    <input placeholder="17 Sep, 2022" class="" type="text" name="form-name" id="nd_booking_archive_form_date_range_from" value="">
-                </div>
-                <div class="form-group">        
-                    <p class="hotel-booking-form-1-label text-lg-center">Check - Out:</p>
-                    <input placeholder="21 Sep, 2022" class="" type="text" name="form-name" id="nd_booking_archive_form_date_range_to" value="">                            
-                </div>
-                <div class="form-group">
-                    <p class="hotel-booking-form-1-label text-lg-center">Gender:</p>
-                    <select>
-                        <option data-display="Male">Male</option>
-                        <option value="Female">Female</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <p class="hotel-booking-form-1-label text-lg-center">Adults:</p>
-                    <select>
-                        <option data-display="2 Adults">2 Adults</option>
-                        <option value="1 Adult">1 Adult</option>
-                        <option value="3 Adults">3 Adults</option>
-                        <option value="4 Adults">4 Adults</option>
-                        <option value="5 Adults">5 Adults</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <p class="hotel-booking-form-1-label text-lg-center">Child:</p>
-                    <select>
-                        <option data-display="1 Children">1 Children</option>
-                        <option value="0 Children">0 Children</option>
-                        <option value="2 Childrens">2 Childrens</option>
-                        <option value="3 Childrens">3 Childrens</option>
-                        <option value="4 Childrens">4 Childrens</option>
-                        <option value="5 Childrens">5 Childrens</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <button type="submit" class="btn-1">Check Availability<span></span></button>
-                </div>
-            </form>
+            <livewire:index.availability-search>
         </div>
     </div>
 </div>
@@ -79,29 +39,28 @@ Index
         </div>
         <div class="swiper-container four-item-carousel">
             <div class="swiper-wrapper">
-               <?php for($i=0; $i<4; $i++){?> 
+               @foreach($rooms as $room) 
                 <div class="swiper-slide">
-                    <div class="room-2-block alt wow fadeInUp" data-wow-delay=".2s" data-wow-duration=".8s" style="background-image: url({{asset('front/assets/images/resource/room-7.jpg')}});">
+                    <div class="room-2-block alt wow fadeInUp" data-wow-delay=".2s" data-wow-duration=".8s" style="background-image: url({{asset('storage/rooms/'.$room->images()->first()?->image)}});">
                         <div class="room-2-content">
-                            <h4 class="room-2-title"><a href="room-details.html">Luxury Room</a></h4>
+                            <h4 class="room-2-title"><a href="{{route('room', ['room' => $room->id])}}">{{$room->name}}</a></h4>
                         </div>
                         <div class="room-2-content2">                                        
-                            <div class="room-2-rating">
+                            {{-- <div class="room-2-rating">
                                 <i class="icon-6"></i>
                                 <i class="icon-6"></i>
                                 <i class="icon-6"></i>
                                 <i class="icon-6"></i>
                                 <i class="icon-7"></i>
-                            </div>
-                            <h4 class="room-2-title"><a href="room-details.html">Luxury Room</a></h4>
-                            <p class="room-2-meta-info">Start from <span class="theme-color">$55.0</span>/night</p>
-                            <p class="room-2-text mb_20">Mattis cras magna morb punar
-                                aliquet in. Risus a arcu eget.</p>
-                            <div class="link-btn"><a href="javascript:void(0);" class="btn-1 btn-small">Book Now <span></span></a></div>
+                            </div> --}}
+                            <h4 class="room-2-title"><a href="{{route('room', ['room' => $room->id])}}">{{$room->name}}</a></h4>
+                            <p class="room-2-meta-info">Start from <span class="theme-color">₦{{number_format($room->price, 2)}}</span>/night</p>
+                            <p class="room-2-text mb_20">{{Str::limit($room->description, 50, '...')}}</p>
+                            <div class="link-btn"><a href="{{route('room', ['room' => $room->id])}}" class="btn-1 btn-small">Book Now <span></span></a></div>
                         </div>
                     </div>
                 </div>
-                <?php } ?>
+                @endforeach
                
             </div>
         </div>

@@ -27,7 +27,10 @@ use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'index')->name('index');
+Route::get('/', function(){
+    $rooms = ModelsRoom::inRandomOrder()->limit(4)->get();
+    return view('index', compact('rooms'));
+})->name('index');
 Route::view('/about-us', 'about')->name('about');
 Route::view('/rooms', 'rooms')->name('rooms');
 Route::view('/gallery', 'gallery')->name('gallery');
