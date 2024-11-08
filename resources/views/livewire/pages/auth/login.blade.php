@@ -25,11 +25,11 @@ new #[Layout('layouts.auth')] class extends Component
         Session::regenerate();
         $user = App\Models\User::find(auth()->user()->id);
         if($user->hasAnyRole('admin', 'front desk')){
-            $this->redirectIntended(default: route('admin.dashboard', absolute: false), navigate: true);
+            $this->redirectIntended(default: route('admin.dashboard', absolute: false), navigate: false);
 
         }
         elseif($user->hasAnyRole('guest')){
-            $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
+            $this->redirectIntended(default: route('dashboard', absolute: false), navigate: false);
         }
     }
 }; ?>

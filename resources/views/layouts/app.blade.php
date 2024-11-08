@@ -26,7 +26,7 @@
         <!-- Start Vertical Layout Sidebar -->
         <!-- ---------------------------------- -->
         <div class="brand-logo d-flex align-items-center justify-content-between">
-          <a href="#" class="text-nowrap logo-img">
+          <a href="{{route('index')}}" class="text-nowrap logo-img">
             <img src="{{asset('assets/images/logos/logo.png')}}" class="dark-logo" alt="Logo-Dark" />
             <img src="{{asset('assets/images/logos/logo.png')}}" class="light-logo" alt="Logo-light" />
           </a>

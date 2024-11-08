@@ -40,7 +40,7 @@
           </div>
           <div class="card-body">
 
-            <livewire:tables.guest.transaction-table  theme="bootstrap-4" status="latest">
+            <livewire:tables.guest.transaction-table  theme="bootstrap-4"  user="{{auth()->user()->id}}">
           </div>
          </div>
       </div>

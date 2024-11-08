@@ -15,8 +15,8 @@
                 <i class="icon-6"></i>
                 <i class="icon-7"></i>
             </div>
-            <h4 class="room-1-title mb_20"><a href="room-details.php">{{$room->name}}</a></h4>
-            <div class="link-btn"><a href="room-details.php" class="btn-1 btn-alt">Book Now <span></span></a></div>
+            <h4 class="room-1-title mb_20"><a href="{{route('room', ['room' => $room])}}">{{$room->name}}</a></h4>
+            <div class="link-btn"><a href="{{route('room', ['room' => $room])}}" class="btn-1 btn-alt">Book Now <span></span></a></div>
         </div>
     </div>
 </div>

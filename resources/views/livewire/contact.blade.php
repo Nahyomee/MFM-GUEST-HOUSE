@@ -33,7 +33,6 @@
                 <small class="text-danger">{{$message}}</small>
             @enderror   
             <div class="form-group col-md-12">
-                <input id="form_botcheck" name="form_botcheck" class="form-control" type="hidden" value="">
                 <button class="btn-1" type="submit" wire:loading.remove wire:target='send'>Submit Now <i class="fal fa-paper-plane"></i><span></span></button>
                 <button style="display: none" type="button" class="btn-1" disabled wire:loading wire:target='send'>Sending... <span> <i
                           class="fa-solid fa-spinner fa-spin-pulse"></i></span></button>

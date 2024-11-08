@@ -19,22 +19,22 @@
       <img src="{{asset('storage/mfm logo.png')}}" alt="loader" class="lds-ripple img-fluid" />
     </div>
     <div id="main-wrapper" class="auth-customizer-none">
-        <div class="position-relative overflow-hidden radial-gradient min-vh-100 w-100">
-            <div class="position-relative z-index-5">
-              <div class="row">
-                <div class="col-xl-7 col-xxl-8">
-                    <a href="{{route('index')}}" wire:navigate class="text-nowrap logo-img d-block px-4 py-9 w-100">
+      <div class="position-relative overflow-hidden radial-gradient min-vh-100 w-100 d-flex align-items-center justify-content-center">
+        <div class="d-flex align-items-center justify-content-center w-100">
+          <div class="row justify-content-center w-100">
+            <div class="col-md-8 col-lg-6 col-xxl-3 auth-card">
+              <div class="card mb-0">
+                <div class="card-body">
+                    <a href="{{route('index')}}" wire:navigate class="text-nowrap text-center logo-img d-block px-4 py-9 w-100">
                         <img src="{{asset('storage/mfm logo.png')}}" height="50px" class="dark-logo" alt="Logo-Dark" />
-                        <img src="{{asset('storage/mfm logo.png')}}" height="50px" class="light-logo" alt="Logo-light" />
                       </a>
-                  <div class="d-none d-xl-flex align-items-center justify-content-center h-n80">
-                    <img src="{{asset('storage/mfm logo.png')}}" alt="modernize-img" class="img-fluid" width="500">
-                  </div>
+                      {{$slot}}
                 </div>
-     {{$slot}}
               </div>
             </div>
+          </div>
         </div>
+      </div>
       <script>
     function handleColorTheme(e) {
       document.documentElement.setAttribute("data-color-theme", e);

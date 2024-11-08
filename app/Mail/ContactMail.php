@@ -27,7 +27,7 @@ class ContactMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Message from ".$this->contact['name']." via the MFM Guest House Website",
+            subject: "Message from ".$this->contact['name']." via the ".env('APP_NAME'),
         );
     }
 

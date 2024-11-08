@@ -48,6 +48,9 @@ class BookingForm extends Form
                             if (strtolower($room->type->name) != 'hostel' && !$room->isAvailable($this->check_in, $this->check_out) ) {
                                 $fail("Room is not available between the dates {$this->check_in} & {$this->check_out}");
                             }
+                            if (strtolower($room->type->name) == 'hostel' && $room->gender != $this->gender ) {
+                                $fail("You're not eligible to use this room. Gender does not match.");
+                            }
                         }
                     ],
             'name' => ['required', 'string', 'max:255'],
@@ -169,8 +172,11 @@ class BookingForm extends Form
                         function (string $attribute, mixed $value, Closure $fail) {
                             //check if no of guests is > room capacity
                             $room = Room::find($value);
-                            if (strtolower($room->type->name) != 'hostel' && !$room->isAvailable($this->check_in, $this->check_out) ) {
+                            if (strtolower($room->type->name) != 'hostel' && !$room->isAvailable($this->check_in, $this->check_out, $this->booking->user_id) ) {
                                 $fail("Room is not available between the dates {$this->check_in} & {$this->check_out}");
+                            }
+                            if (strtolower($room->type->name) == 'hostel' && $room->gender != $this->gender ) {
+                                $fail("You're not eligible to use this room. Gender does not match.");
                             }
                         }
                     ],
@@ -226,7 +232,7 @@ class BookingForm extends Form
         $validated['id_no'] = Crypt::encrypt($validated['id_no']);
         $validated['amount_paid'] = $this->amount_paid;
 
-        $booking = $this->booking->update($validated);
+        $booking = $this->booking->update($validated + ['room_id' => $room->id]);
         if($booking){
             $this->reset();
             return true;

@@ -58,7 +58,13 @@
                         </div>
                     </div>
                     <div class="right-column d-flex align-items-center">
+                        @auth()
+                        <div class="about-1-btn"><a href="{{route('dashboard')}}" wire:navigate class="btn-1">Guest Portal <span></span></a></div>
+                        @endauth
+                        @guest()
+                            
                         <div class="about-1-btn"><a href="{{route('login')}}" wire:navigate class="btn-1">Guest Portal <span></span></a></div>
+                        @endguest
                     </div>                      
                 </div>
             </div>
@@ -82,8 +88,15 @@
                                 </nav>
                             </div>
                         </div>
-                        <div class="right-column d-flex align-items-center">                        
-                            <div class="about-1-btn"><a href="#" class="btn-1">Guest Portal <span></span></a></div>
+                        <div class="right-column d-flex align-items-center">    
+                            @auth()
+                                <div class="about-1-btn"><a href="{{route('dashboard')}}" wire:navigate class="btn-1">Guest Portal <span></span></a></div>
+                        
+                            @endauth
+                            @guest()
+                                
+                            <div class="about-1-btn"><a href="{{route('login')}}" wire:navigate class="btn-1">Guest Portal <span></span></a></div>
+                            @endguest                    
                         </div>
                     </div>
                 </div>
@@ -199,7 +212,6 @@
 
 <script src="{{asset('front/assets/js/jquery.min.js')}}"></script>
 <script src="{{asset('front/assets/js/bootstrap.min.js')}}"></script>
-<script src="{{asset('front/assets/js/jquery.nice-select.min.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script src="{{asset('front/assets/js/jquery.fancybox.js')}}"></script>
 <script src="{{asset('front/assets/js/isotope.js')}}"></script>

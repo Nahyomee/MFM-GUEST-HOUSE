@@ -17,10 +17,12 @@ use App\Livewire\Admin\Requests;
 use App\Livewire\Admin\Reviews;
 use App\Livewire\Admin\Services;
 use App\Livewire\Admin\Transactions as LivewireTransactions;
+use App\Livewire\Booking as LivewireBooking;
 use App\Livewire\Guest\Request;
 use App\Livewire\Guest\Review;
 use App\Livewire\Guest\Services as GuestServices;
 use App\Models\Booking;
+use App\Models\Room as ModelsRoom;
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +32,10 @@ Route::view('/about-us', 'about')->name('about');
 Route::view('/rooms', 'rooms')->name('rooms');
 Route::view('/gallery', 'gallery')->name('gallery');
 Route::view('/contact', 'contact')->name('contact');
+Route::get('room/{room}', function(ModelsRoom $room){
+    return view('room', compact('room'));
+})->name('room');
+Route::view('booking', 'booking')->name('booking');
 
 Route::view('guest/dashboard', 'guest.dashboard')->middleware(['auth', 'customer', 'verified', 'role:guest'])
 ->name('dashboard');

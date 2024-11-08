@@ -38,7 +38,7 @@
                             @endif
                         </div>
                             @if($mine->status == 'booked')
-                            <span class="badge bg-success-subtle text-success fw-bold">{{$mine->nights}} nights
+                            <span class="badge bg-success-subtle text-success fw-bold">{{$mine->nights}} nights -
                                 ({{ucwords($mine->booked_status)}})
                             </span>
                             @else
