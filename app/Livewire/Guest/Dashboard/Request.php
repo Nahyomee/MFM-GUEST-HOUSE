@@ -6,6 +6,8 @@ use App\Livewire\Forms\Guest\ServiceForm;
 use App\Models\Booking;
 use App\Models\Request as ModelsRequest;
 use App\Models\Service;
+use App\Notifications\OrderMade;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -40,6 +42,12 @@ class Request extends Component
         $this->authorize('create', ModelsRequest::class);
         if($this->form->store()){
             flash()->success('Request made.');
+            $order = [
+                'type' => 'Request',
+                'notification' => 'New request has been made.',
+                'url' => route('admin.requests')
+            ];
+            Notification::send(auth()->user(), new OrderMade($order));
             $this->dispatch('refresh-statistics');
         }else{
             flash()->error($this->form->message);

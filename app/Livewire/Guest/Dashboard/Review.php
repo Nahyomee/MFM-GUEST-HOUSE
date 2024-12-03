@@ -5,6 +5,8 @@ namespace App\Livewire\Guest\Dashboard;
 use App\Livewire\Forms\Guest\ReviewForm;
 use App\Models\Booking;
 use App\Models\Review as ModelsReview;
+use App\Notifications\ReviewNotification;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Component;
 
 class Review extends Component
@@ -23,6 +25,7 @@ class Review extends Component
     {
         $this->authorize('create', ModelsReview::class);
         if($this->form->store()){
+            Notification::send(auth()->user(), new ReviewNotification());
             flash()->success('Review made.');
         }else{
             flash()->error($this->form->message);

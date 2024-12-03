@@ -6,6 +6,8 @@ use App\Livewire\Forms\Guest\OrderForm;
 use App\Models\Booking;
 use App\Models\MartItem;
 use App\Models\Order;
+use App\Notifications\OrderMade;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -43,6 +45,12 @@ class MiniMart extends Component
     {
         $this->authorize('create', Order::class);
         if($this->form->store()){
+            $order = [
+                'type' => 'Order',
+                'notification' => 'New order has been made.',
+                'url' => route('admin.orders')
+            ];
+            Notification::send(auth()->user(), new OrderMade($order));
             flash()->success('Order made.');
         }else{
             flash()->error($this->form->message);

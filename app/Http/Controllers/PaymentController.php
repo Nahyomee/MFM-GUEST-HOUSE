@@ -8,10 +8,13 @@ use App\Models\Order;
 use App\Models\Request as ModelsRequest;
 use App\Models\Service;
 use App\Models\Transaction;
+use App\Models\User;
+use App\Notifications\BookingNotification;
 use App\Service\PaymentService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Notification;
 
 class PaymentController extends Controller
 {
@@ -25,6 +28,8 @@ class PaymentController extends Controller
         
             $paymentService = new PaymentService();
             $data = $paymentService->verifyTransaction($request->tx_ref);
+
+            dd($data);
 
             //check txref in db and update status
             $txref = $data['data']['tx_ref'];
@@ -52,6 +57,11 @@ class PaymentController extends Controller
 
             //send email
             BookingJob::dispatch($booking);
+            $notif = [
+                'notification' => 'Room has been booked.',
+                'url' => route('admin.frontdesk')
+            ];
+            Notification::send(User::role(['admin', 'front desk'])->get(), new BookingNotification($notif));
             flash()->success('Booking made successfully.');
             return redirect($redirect);
 

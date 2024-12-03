@@ -38,7 +38,7 @@ Route::view('/contact', 'contact')->name('contact');
 Route::get('room/{room}', function(ModelsRoom $room){
     return view('room', compact('room'));
 })->name('room');
-Route::view('booking', 'booking')->name('booking');
+Route::view('booking', 'booking')->name('booking')->middleware(['auth', 'verified', 'role:guest']);
 
 Route::view('guest/dashboard', 'guest.dashboard')->middleware(['auth', 'customer', 'verified', 'role:guest'])
 ->name('dashboard');

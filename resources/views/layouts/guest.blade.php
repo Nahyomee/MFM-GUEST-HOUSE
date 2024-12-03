@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="csrf-token" content="{{ csrf_token() }}"/>
 <title>{{is_null($title) ? 'MFM Guest House' : 'MFM Guest House - '.$title }} </title>
 <!-- Stylesheets -->
 <link href="{{asset('front/assets/css/bootstrap.css')}}" rel="stylesheet">

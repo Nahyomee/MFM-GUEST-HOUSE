@@ -42,8 +42,9 @@ class MartItemForm extends Form
         $item = MartItem::create($validated);
         if($item){
             if($this->image != ''){
-                $filename = $slug.'.'.$this->image->getClientOriginalExtension();
-                $this->image->storeAs('items', $filename, 'public');
+                $image = $validated['image'];
+                $filename = $slug.'.'.$image->getClientOriginalExtension();
+                $image->storeAs('items', $filename, 'public');
                 $item->image = $filename;
                 $item->save();
             }
@@ -69,14 +70,16 @@ class MartItemForm extends Form
         if($item){
             if($this->image != ''){
                 $slug = Str::slug($this->item->name);
-                    $filename = $slug.'.'.$this->image->getClientOriginalExtension();
-                    $this->image->storeAs('items', $filename, 'public');
-                    if(Storage::disk('public')->exists('items/'.$this->item->image)){
-                        Storage::disk('public')->delete('items/'.$this->item->image);
-                    }
-                    $this->item->image = $filename;
-                    $this->item->save();
+                $image = $validated['image'];
+                $filename = $slug.'.'.$image->getClientOriginalExtension();
+                if(Storage::disk('public')->exists('items/'.$this->item->image)){
+                    Storage::disk('public')->delete('items/'.$this->item->image);
                 }
+                $image->storeAs('items', $filename, 'public');
+                $this->item->image = $filename;
+                $this->item->save();
+
+            }
             return true;
         }
         return false;

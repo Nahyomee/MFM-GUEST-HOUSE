@@ -6,9 +6,11 @@ use App\Jobs\CancelReservationJob;
 use App\Livewire\Forms\BookingForm;
 use App\Models\Booking as ModelsBooking;
 use App\Models\Room;
+use App\Notifications\BookingNotification;
 use App\Service\PaymentService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -69,6 +71,11 @@ class Booking extends Component
             $booking->booked_status = 'cancelled';
             if($booking->save()){
                 CancelReservationJob::dispatch($booking);
+                $notif = [
+                    'notification' => 'Reservation has been cancelled.',
+                    'url' => route('guest.rooms')
+                ];
+                Notification::send($booking->user, new BookingNotification($notif));
                 flash()->success('Reservation cancelled');
                 $this->dispatch('refreshDatatable');
             }else{

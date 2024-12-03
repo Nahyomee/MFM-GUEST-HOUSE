@@ -6,10 +6,12 @@ use App\Jobs\ReservedJob;
 use App\Models\Booking;
 use App\Models\Room;
 use App\Models\User;
+use App\Notifications\BookingNotification;
 use App\Service\PaymentService;
 use Closure;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -102,6 +104,11 @@ class BookingForm extends Form
                 $booking->txref = '';
                 $booking->save();
                 ReservedJob::dispatch($booking);
+                $notif = [
+                    'notification' => 'Room has been reserved.',
+                    'url' => route('admin.frontdesk')
+                ];
+                Notification::send(User::role(['admin', 'front desk'])->get(), new BookingNotification($notif));
                 $this->reset();
                 $this->message = 'Room reserved.';
                 return true;

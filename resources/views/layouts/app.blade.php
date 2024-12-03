@@ -6,6 +6,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}"/>
   <link rel="shortcut icon" type="image/png" href="{{asset('storage/mfm logo.png')}}" />
   <link rel="stylesheet" href="{{asset('assets/css/styles.css')}}" />
 
@@ -98,11 +99,12 @@
                 </a>
                 <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-center">
                 
-                  <li class="nav-item nav-icon-hover-bg rounded-circle">
-                    <a class="nav-link position-relative" href="javascript:void(0)" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
-                      <i class="ti ti-basket"></i>
-                      <span class="popup-badge rounded-pill bg-danger text-white fs-2">2</span>
+                  <li class="nav-item nav-icon-hover-bg rounded-circle dropdown">
+                    <a class="nav-link position-relative" href="javascript:void(0)" id="drop2" aria-expanded="false">
+                      <i class="ti ti-bell-ringing"></i>
+                      <div class="notification bg-primary rounded-circle"></div>
                     </a>
+                    <livewire:guest.notification>
                   </li>
                 
                   <li class="nav-item dropdown">
