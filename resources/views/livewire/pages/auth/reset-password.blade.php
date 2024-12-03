@@ -80,7 +80,7 @@ new #[Layout('layouts.auth')] class extends Component
             <label for="exampleInputEmail1" class="form-label">Email</label>
             <input wire:model="email" id="email" class="form-control" type="email" name="email" required autocomplete="username" />
             @error('email')
-                <div class="invalid-feedback">{{$message}}</div>
+                <span class="text-danger">{{$message}}</span>
             @enderror
         </div>
 
@@ -89,7 +89,7 @@ new #[Layout('layouts.auth')] class extends Component
             <label for="" class="form-label">New Password</label>
             <input wire:model="password" id="password" class="form-control" type="password" name="password" required autocomplete="new-password" />
             @error('password')
-                <div class="invalid-feedback">{{$message}}</div>
+                <span class="text-danger">{{$message}}</span>
             @enderror
         </div>
 
@@ -98,7 +98,7 @@ new #[Layout('layouts.auth')] class extends Component
             <label for="" class="form-label">Confirm Password</label>
             <input wire:model="password_confirmation" id="password" class="form-control" type="password" name="password_confirmation" required autocomplete="new-password" />
             @error('password_confirmation')
-                <div class="invalid-feedback">{{$message}}</div>
+                <span class="text-danger">{{$message}}</span>
             @enderror
         </div>
 

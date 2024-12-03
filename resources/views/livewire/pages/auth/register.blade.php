@@ -53,7 +53,7 @@ new #[Layout('layouts.auth')] class extends Component
                     <label for="exampleInputEmail1" class="form-label">Name</label>
                     <input wire:model="name" id="name" class="form-control" type="text" name="name" required autofocus autocomplete="name" />
                     @error('name')
-                        <div class="invalid-feedback">{{$message}}</div>
+                        <span class="text-danger">{{$message}}</span>
                     @enderror
                 </div>
 
@@ -62,7 +62,7 @@ new #[Layout('layouts.auth')] class extends Component
                     <label for="exampleInputEmail1" class="form-label">Email</label>
                     <input wire:model="email" id="email" class="form-control" type="email" name="email" required autocomplete="username" />
                     @error('email')
-                        <div class="invalid-feedback">{{$message}}</div>
+                        <span class="text-danger">{{$message}}</span>
                     @enderror
                 </div>
 
@@ -74,7 +74,7 @@ new #[Layout('layouts.auth')] class extends Component
                         <option value="male">Male</option>
                     </select>
                     @error('gender')
-                        <div class="invalid-feedback">{{$message}}</div>
+                        <span class="text-danger">{{$message}}</span>
                     @enderror
                 </div>
 
@@ -83,7 +83,7 @@ new #[Layout('layouts.auth')] class extends Component
                     <label for="exampleInputEmail1" class="form-label">Phone Number</label>
                     <input wire:model="phone" id="phone" class="form-control" type="text" name="phone" required autocomplete="phone" />
                     @error('phone')
-                        <div class="invalid-feedback">{{$message}}</div>
+                        <span class="text-danger">{{$message}}</span>
                     @enderror
                 </div>
             
@@ -96,7 +96,7 @@ new #[Layout('layouts.auth')] class extends Component
                         @endforeach
                     </select>
                     @error('country')
-                        <div class="invalid-feedback">{{$message}}</div>
+                        <span class="text-danger">{{$message}}</span>
                     @enderror
                 </div>
 
@@ -110,7 +110,7 @@ new #[Layout('layouts.auth')] class extends Component
                                     required autocomplete="new-password" />
 
                     @error('password')
-                        <div class="invalid-feedback">{{$message}}</div>
+                        <span class="text-danger">{{$message}}</span>
                     @enderror
                 </div>
 
@@ -123,7 +123,7 @@ new #[Layout('layouts.auth')] class extends Component
                                     name="password_confirmation" required autocomplete="new-password" />
 
                                     @error('password_confirmation')
-                                    <div class="invalid-feedback">{{$message}}</div>
+                                    <span class="text-danger">{{$message}}</span>
                                 @enderror
                 </div>
 

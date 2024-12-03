@@ -55,7 +55,7 @@ new #[Layout('layouts.auth')] class extends Component
             <label for="exampleInputEmail1" class="form-label">Email</label>
             <input wire:model="email" id="email" class="form-control" type="email" name="email" required autocomplete="username" />
             @error('email')
-                <div class="invalid-feedback">{{$message}}</div>
+                <span class="text-danger">{{$message}}</span>
             @enderror
         </div>
 
