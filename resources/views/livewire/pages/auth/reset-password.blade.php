@@ -7,11 +7,15 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
 use Livewire\Attributes\Locked;
 use Livewire\Volt\Component;
 
-new #[Layout('layouts.guest')] class extends Component
+new #[Layout('layouts.auth')] class extends Component
 {
+    #[Title('Reset Password')]
+
+
     #[Locked]
     public string $token = '';
     public string $email = '';
@@ -65,41 +69,42 @@ new #[Layout('layouts.guest')] class extends Component
 
         Session::flash('status', __($status));
 
-        $this->redirectRoute('login', navigate: true);
+        $this->redirectRoute('login');
     }
 }; ?>
 
 <div>
     <form wire:submit="resetPassword">
         <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input wire:model="email" id="email" class="block mt-1 w-full" type="email" name="email" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Email</label>
+            <input wire:model="email" id="email" class="form-control" type="email" name="email" required autocomplete="username" />
+            @error('email')
+                <div class="invalid-feedback">{{$message}}</div>
+            @enderror
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input wire:model="password" id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+       <div class="mb-3">
+            <label for="" class="form-label">New Password</label>
+            <input wire:model="password" id="password" class="form-control" type="password" name="password" required autocomplete="new-password" />
+            @error('password')
+                <div class="invalid-feedback">{{$message}}</div>
+            @enderror
         </div>
 
         <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input wire:model="password_confirmation" id="password_confirmation" class="block mt-1 w-full"
-                          type="password"
-                          name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        <div class="mb-3">
+            <label for="" class="form-label">Confirm Password</label>
+            <input wire:model="password_confirmation" id="password" class="form-control" type="password" name="password_confirmation" required autocomplete="new-password" />
+            @error('password_confirmation')
+                <div class="invalid-feedback">{{$message}}</div>
+            @enderror
         </div>
 
         <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
+            <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2">{{ __('Reset Password') }}</button>
+            
         </div>
     </form>
 </div>

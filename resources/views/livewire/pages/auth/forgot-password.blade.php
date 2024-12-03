@@ -2,10 +2,12 @@
 
 use Illuminate\Support\Facades\Password;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 
-new #[Layout('layouts.guest')] class extends Component
+new #[Layout('layouts.auth')] class extends Component
 {
+    #[Title('Forgot Password')]
     public string $email = '';
 
     /**
@@ -42,20 +44,25 @@ new #[Layout('layouts.guest')] class extends Component
     </div>
 
     <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
+    @if (session('status'))
+    <div class="alert alert-success alert-dismissible bg-success text-success border-0 fade show" role="alert">
+       {{session('status')}}
+      </div>
+    @endif
     <form wire:submit="sendPasswordResetLink">
         <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input wire:model="email" id="email" class="block mt-1 w-full" type="email" name="email" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Email</label>
+            <input wire:model="email" id="email" class="form-control" type="email" name="email" required autocomplete="username" />
+            @error('email')
+                <div class="invalid-feedback">{{$message}}</div>
+            @enderror
         </div>
 
         <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
+            <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2">{{ __('Email Password Reset Link') }}</button>
+            
+                
         </div>
     </form>
 </div>

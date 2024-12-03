@@ -33,11 +33,6 @@ new #[Layout('layouts.auth')] class extends Component
         }
     }
 }; ?>
-<div class="col-xl-5 col-xxl-4">
-    <div class="authentication-login min-vh-100 bg-body row justify-content-center align-items-center p-4">
-      <div class="auth-max-width col-sm-8 col-md-6 col-xl-7 px-4">
-        <h2 class="mb-1 fs-7 fw-bolder">Login</h2>
-        
         <form wire:submit="login">
             <!-- Email Address -->
             <div class="mb-3">
@@ -63,17 +58,23 @@ new #[Layout('layouts.auth')] class extends Component
             </div>
 
 
-            <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2">Login</button>
-            <div class="d-flex align-items-center">
-            @if (Route::has('password.request'))
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div class="form-check">
+                  <input class="form-check-input primary" type="checkbox" value="" id="flexCheckChecked" checked>
+                  <label class="form-check-label text-dark" for="flexCheckChecked">
+                    Remember this Device
+                  </label>
+                </div>
+                @if (Route::has('password.request'))
 
-                <p class="fs-4 mb-0 text-dark">Forgot Password?</p>
-                <a class="text-primary fw-medium ms-2" href="{{ route('password.request') }}" wire:navigate>Forgot Password</a>
-           @endif
-           <p class="fs-4 mb-0 text-dark">Don't have an account?</p>
-           <a class="text-primary fw-medium ms-2" href="{{ route('register') }}" wire:navigate>Register</a>
-            </div>
+                <a class="text-primary fw-medium" href="{{route('password.request')}}">Forgot
+                  Password ?</a>
+              </div>
+              @endif
+              <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2">Sign In</button>
+              <div class="d-flex align-items-center justify-content-center">
+                <p class="fs-4 mb-0 fw-medium">Don't have an account?</p>
+                <a class="text-primary fw-medium ms-2" href="{{route('register')}}">Create an
+                  account</a>
+              </div>
         </form>
-      </div>
-    </div>
-</div>

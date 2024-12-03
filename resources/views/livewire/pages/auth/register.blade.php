@@ -47,13 +47,6 @@ new #[Layout('layouts.auth')] class extends Component
         $this->redirect(route('dashboard', absolute: false), navigate: true);
     }
 }; ?>
-
-      <div class="col-xl-5 col-xxl-4">
-        <div class="authentication-login min-vh-100 bg-body row justify-content-center align-items-center p-4">
-          <div class="auth-max-width col-sm-8 col-md-6 col-xl-7 px-4">
-            <h2 class="mb-1 fs-7 fw-bolder">Welcome to {{config('app.name')}}</h2>
-            <p class="mb-7">Your Dashboard</p>
-            
             <form wire:submit="register">
                 <!-- Name -->
                 <div>
@@ -137,9 +130,6 @@ new #[Layout('layouts.auth')] class extends Component
                 <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2">Register</button>
                 <div class="d-flex align-items-center">
                     <p class="fs-4 mb-0 text-dark">Already have an Account?</p>
-                    <a class="text-primary fw-medium ms-2" href="{{ route('login') }}" wire:navigate>Sign In</a>
+                    <a class="text-primary fw-medium ms-2" href="{{ route('login') }}">Sign In</a>
                 </div>
             </form>
-          </div>
-        </div>
-    </div>
