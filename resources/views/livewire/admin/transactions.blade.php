@@ -23,35 +23,21 @@
             </div>
         <ul class="nav nav-pills p-3 mb-3 rounded align-items-center card flex-row">
               <div class="d-flex align-items-center">
-                    <h5 class="fw-semibold mb-0 fs-5 text-center">{{date('l, F d, Y')}}</h5>
-              </div>   
+                    <form class="form-vertical">
+                      <label>Filter range:</label>
+                        <select class="form-control">
+                          <option>This week</option>
+                          <option>This month</option>
+                        </select>
+                        {{-- <input id="range" type="date"> --}}
+                  </div>   
+                  <li class="nav-item ms-auto">
+                    <a href="javascript:void(0)" class="btn btn-primary"  onclick="book()">Add Expense</a>
+          </li>
               
           </ul>
 
-        <livewire:admin.dashboard.daily-statistics>
-
-        <div class="row">
-            <livewire:admin.dashboard.occupancy-statistics>
-
-            <div class="col-lg-4 d-flex align-items-stretch">
-                <div class="card w-100">
-                    <div class="card-body">
-                        <h5 class="card-title fw-semibold">Customers feedback</h5>
-                        <?php for($i=0; $i<5; $i++){?>
-                        <div class="mt-9 py-6 d-flex align-items-center">                        
-                            <div class="ms-3">
-                                <h6 class="mb-0 fw-semibold">Mark</h6>
-                                <span class="fs-3">Great Staffs.</span>
-                            </div>
-                            <div class="ms-auto">
-                                <span class="fs-2">R023</span>
-                            </div>
-                        </div>
-                        <?php } ?>
-                    </div>
-                </div>
-            </div>
-         </div>
+        <livewire:admin.dashboard.finance-statistics>
 
          <div class="card">
           <div class="card-header">
@@ -73,5 +59,6 @@
           function reserve(){
             Livewire.dispatch('reserve-room')
           }
+          $('#range').flatpickr()
         </script>
       @endpush

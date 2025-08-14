@@ -169,6 +169,9 @@
       //redo the js for sidebar menu
 
     })
+    Livewire.onError(statusCode => {
+    console.log(statusCode)
+    })
   </script>
   @stack('scripts')
 </body>

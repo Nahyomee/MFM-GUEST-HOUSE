@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\BookingReminderJob;
 use App\Models\Booking;
 use Carbon\Carbon;
 use Illuminate\Foundation\Inspiring;
@@ -16,5 +17,14 @@ Schedule::command('queue:retry all')->everyMinute()->runInBackground();
 Schedule::call(function(){
     //check if a room that has been booked has not been checked out
     $today = Carbon::today()->toDateString();
-    $bookings = Booking::whereDate('check_out', '<', $today)->where('status', 'pending');
+    Booking::where('check_out', '<', $today)->where('booked_status', 'pending')->update(['booked_status' => 'cancelled']);
+    Booking::where('check_out', '<', $today)->where('booked_status', 'checked-in')->update(['booked_status' => 'checked-out', 'checked_out_date' => Carbon::today()->toDateTimeString()]);
+
+    //send reminder for a booking 3 days before hand
+    $targetDate = Carbon::today()->addDays(3);
+
+    $bookings = Booking::whereDate('check_in', $targetDate)->get();
+    foreach ($bookings as $value) {
+        BookingReminderJob::dispatch($value);
+    }
 })->everyMinute();

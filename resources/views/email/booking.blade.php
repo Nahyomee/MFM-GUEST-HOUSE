@@ -1,6 +1,6 @@
 <x-mail::message>
     Dear {{$booking->user->name}},
-    <p>We are delighted to confirm your reservation at {{env('APP_NAME')}}! 🌟 Your booking details are as follows:</p>
+    <p>We are delighted to confirm your reservation at {{env('APP_NAME')}}! Your booking details are as follows:</p>
     <p><strong>Booking Details:</strong></p>
     <ul>
         <li>Reservation Number: {{$booking->reservationNumber}}</li>

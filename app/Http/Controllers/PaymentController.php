@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jobs\BookingJob;
 use App\Models\Booking;
+use App\Models\Financials;
 use App\Models\Order;
 use App\Models\Request as ModelsRequest;
 use App\Models\Service;
@@ -29,8 +30,6 @@ class PaymentController extends Controller
             $paymentService = new PaymentService();
             $data = $paymentService->verifyTransaction($request->tx_ref);
 
-            dd($data);
-
             //check txref in db and update status
             $txref = $data['data']['tx_ref'];
             $booking = Booking::where('txref', $txref)->first();
@@ -53,6 +52,13 @@ class PaymentController extends Controller
                 'type' => 'booking',
                 'description' => 'Booking for '.$booking->room->name,
                 'amount' => $booking->amount_paid                
+            ]);
+
+            Financials::create([
+                'category' => 'booking',
+                'description' => 'Booking for '.$booking->room->name,
+                'amount' => $booking->amount_paid,
+                'date' => date('Y-m-d')      
             ]);
 
             //send email

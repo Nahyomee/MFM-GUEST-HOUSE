@@ -19,6 +19,11 @@ class TransactionTable extends DataTableComponent
         $this->setPerPageAccepted([10, 25, 50, 100]);
     }
 
+    public function builder(): Builder
+    {
+        return Transaction::query()->select('transactions.id');
+    }
+
     public function filters(): array
     {
         return [
@@ -37,7 +42,7 @@ class TransactionTable extends DataTableComponent
                 }elseif ($value === 'services') {
                     $builder->where('type', 'services');
                 }
-            }),
+            })
         ];
     }
 
@@ -60,6 +65,9 @@ class TransactionTable extends DataTableComponent
                 )
                 ->sortable(),
             Column::make("Date", "created_at")
+                ->format(
+                    fn($val, $row, Column $col) => date('Y-m-d', strtotime($val))
+                )
                 ->sortable(),
         ];
     }

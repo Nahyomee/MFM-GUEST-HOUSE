@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\PaymentController;
+use App\Livewire\Admin\Finance;
 use App\Livewire\Admin\FrontDesk;
 use App\Livewire\Admin\Guests;
 use App\Livewire\Admin\HouseKeeping;
+use App\Livewire\Admin\Maintenance;
 use App\Livewire\Admin\MartItem;
 use App\Livewire\Admin\Room;
 use App\Livewire\Admin\RoomType;
@@ -44,7 +46,7 @@ Route::view('guest/dashboard', 'guest.dashboard')->middleware(['auth', 'customer
 ->name('dashboard');
 Route::middleware(['auth', 'customer', 'verified', 'role:guest'])
 ->prefix('guest')->name('guest.')->group(function(){
-    Route::get('rooms', Rooms::class)->name('rooms');
+    Route::get('bookings', Rooms::class)->name('bookings');
     Route::get('mini-mart', MiniMart::class)->name('mini-mart');
     Route::get('orders', Orders::class)->name('orders');
     Route::get('transactions', Transactions::class)->name('transactions');
@@ -77,18 +79,20 @@ Route::middleware(['auth', 'admin', 'verified', 'role:admin|front desk'])->name(
     Route::view('front-desk', 'admin.front-desk')->name('frontdesk');
 
     
-   Route::get('add-admin', FrontDesk::class)->name('addadmin');
-   Route::get('staff', Staff::class)->name('staff');
-   Route::get('mini-mart', MartItem::class)->name('mini-mart');
-   Route::get('room-types', RoomType::class)->name('room-types');
-   Route::get('rooms', Room::class)->name('rooms');
-   Route::get('housekeeping', HouseKeeping::class)->name('housekeeping');
-   Route::get('guests', Guests::class)->name('guests');
-   Route::get('orders', LivewireOrders::class)->name('orders');
+    Route::get('add-admin', FrontDesk::class)->name('addadmin');
+    Route::get('staff', Staff::class)->name('staff');
+    Route::get('mini-mart', MartItem::class)->name('mini-mart');
+    Route::get('room-types', RoomType::class)->name('room-types');
+    Route::get('rooms', Room::class)->name('rooms');
+    Route::get('housekeeping', HouseKeeping::class)->name('housekeeping');
+    Route::get('guests', Guests::class)->name('guests');
+    Route::get('orders', LivewireOrders::class)->name('orders');
+    Route::get('finance', Finance::class)->name('finance');
     Route::get('transactions', LivewireTransactions::class)->name('transactions');
     Route::get('services', Services::class)->name('services');
     Route::get('requests', Requests::class)->name('requests');
     Route::get('reviews', Reviews::class)->name('reviews');
+    Route::get('maintenance', Maintenance::class)->name('maintenance');
 
 });
 

@@ -14496,7 +14496,7 @@
 [data-bs-theme="dark"][data-color-theme="Blue_Theme"]:root,
 [data-bs-theme="light"][data-color-theme="Blue_Theme"]:root {
   --bs-primary: #93227A;
-  --bs-primary-rgb: 93, 135, 255;
+  --bs-primary-rgb: 147, 34, 122;
   --bs-light-primary: rgba(93, 135, 255, 0.1);
   --bs-primary-bg-subtle:#FCF8FC;
   --bs-secondary: #49beff;

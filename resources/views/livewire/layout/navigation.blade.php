@@ -10,11 +10,11 @@
         </a>
       </li>
       <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('guest.rooms')}}" aria-expanded="false">
+        <a class="sidebar-link" href="{{route('guest.bookings')}}" aria-expanded="false">
           <span>
             <i class="ti ti-bed"></i>
           </span>
-          <span class="hide-menu">My Rooms</span>
+          <span class="hide-menu">My Bookings</span>
         </a>
       </li>      
       <li class="sidebar-item">

@@ -63,7 +63,7 @@ class TransactionTable extends DataTableComponent
                     fn($val, $row, Column $col) => Number::currency($row->amount, 'NGN')
                 )
                 ->sortable(),
-            Column::make("Date", "created_at")
+            Column::make("Date", "date")
                 ->sortable(),
         ];
     }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\LivewireException;
 use App\Http\Middleware\AuthRedirect;
 use App\Http\Middleware\GuestMiddleware;
 use Illuminate\Foundation\Application;
@@ -23,5 +24,16 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->render(function (Throwable $e, \Illuminate\Http\Request $request) {
+            if ($request->header('X-Livewire')) {
+                if (
+                    $e instanceof \Symfony\Component\HttpKernel\Exception\HttpExceptionInterface ||
+                    $e instanceof \Illuminate\Session\TokenMismatchException
+                ) {
+                    abort($e->getStatusCode() ?? 500, $e->getMessage());
+                }
+            }
+    
+            return null;
+        });
     })->create();

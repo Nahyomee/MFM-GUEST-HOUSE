@@ -46,23 +46,7 @@
             </a>
           </li>
         </ul>
-      </li>      
-      <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('admin.housekeeping')}}" aria-expanded="false">
-          <span>
-            <i class="ti ti-wash"></i>
-          </span>
-          <span class="hide-menu">House keeping</span>
-        </a>
-      </li>
-      <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('admin.mini-mart')}}" aria-expanded="false">
-          <span>
-            <i class="ti ti-shopping-cart"></i>
-          </span>
-          <span class="hide-menu">Mini Mart</span>
-        </a>
-      </li>
+      </li> 
       <li class="sidebar-item">
         <a class="sidebar-link" href="{{route('admin.services')}}" aria-expanded="false">
           <span>
@@ -94,11 +78,37 @@
         </ul>
       </li> 
       <li class="sidebar-item">
-        <a class="sidebar-link" href="{{route('admin.transactions')}}" aria-expanded="false">
+        <a class="sidebar-link" href="{{route('admin.housekeeping')}}" aria-expanded="false">
+          <span>
+            <i class="ti ti-wash"></i>
+          </span>
+          <span class="hide-menu">House keeping</span>
+        </a>
+      </li>
+      
+      <li class="sidebar-item">
+        <a class="sidebar-link" href="{{route('admin.mini-mart')}}" aria-expanded="false">
+          <span>
+            <i class="ti ti-shopping-cart"></i>
+          </span>
+          <span class="hide-menu">Mini Mart</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a class="sidebar-link" href="{{route('admin.finance')}}" aria-expanded="false">
           <span>
             <i class="ti ti-currency-dollar"></i>
           </span>
           <span class="hide-menu">Finance</span>
+        </a>
+      </li>
+      
+      <li class="sidebar-item">
+        <a class="sidebar-link" href="{{route('admin.maintenance')}}" aria-expanded="false">
+          <span>
+            <i class="ti ti-tool"></i>
+          </span>
+          <span class="hide-menu">Maintenance</span>
         </a>
       </li>
       <li class="sidebar-item">

@@ -61,7 +61,10 @@ new #[Layout('layouts.auth')] class extends Component
 
         <div class="flex items-center justify-end mt-4">
             <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2">{{ __('Email Password Reset Link') }}</button>
-            
+            <div class="d-flex align-items-center justify-content-center">
+                <p class="fs-2 mb-0 fw-medium">Remembered your password?</p>
+                <a class="text-primary fw-medium ms-2" href="{{route('login')}}">Login</a>
+              </div>
                 
         </div>
     </form>
