@@ -131,14 +131,14 @@
                 </div>
                 <div class="form-group">
                   <label for="">Payment Method</label>
-                  <select wire:model='payment_method'>
+                  <select class="form-control @error('form.payment_method') is-invalid @enderror" wire:model='form.payment_method'>
                       <option value="">Choose Payment Method</option>
                       <option value="pos">POS</option>
                       <option value="bank transfer">Bank Transfer</option>
                       <option value="cash">Cash</option>
                       <option value="flutterwave">Flutterwave (Online)</option>
                   </select>
-                  @error('payment_method')
+                  @error('form.payment_method')
                   <span class="text-danger fs-6">{{$message}}</span>
               @enderror 
               </div>

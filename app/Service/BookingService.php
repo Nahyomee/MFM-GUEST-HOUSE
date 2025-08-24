@@ -9,6 +9,7 @@ use App\Models\Financials;
 use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class BookingService
 {
@@ -67,6 +68,7 @@ class BookingService
             });
             return true;
         }catch(\Exception $e){
+            Log::error($e->getMessage());
             return false;
         }
     }
