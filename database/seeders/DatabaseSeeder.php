@@ -6,6 +6,7 @@ use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,6 +17,18 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        Role::create([
+            'name' => 'admin',
+            'guard_name' => 'web',
+        ]);
+        Role::create([
+            'name' => 'guest',
+            'guard_name' => 'web',
+        ]);
+        Role::create([
+            'name' => 'front desk',
+            'guard_name' => 'web',
+        ]);
         $user = User::factory()->create([
             'name' => 'Admin Account',
             'email' => 'admin@mfm.com',
@@ -23,6 +36,9 @@ class DatabaseSeeder extends Seeder
             'status' => 'active',
             'email_verified_at' => now(),
         ]);
+
         $user->assignRole('admin');
+
+        //sees role
     }
 }
