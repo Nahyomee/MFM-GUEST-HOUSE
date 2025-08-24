@@ -16,13 +16,13 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
+        $user = User::factory()->create([
             'name' => 'Admin Account',
             'email' => 'admin@mfm.com',
             'password' => Hash::make('12345678'),
-            'role' => 'admin',
             'status' => 'active',
             'email_verified_at' => now(),
         ]);
+        $user->assignRole('admin');
     }
 }
