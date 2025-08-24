@@ -65,7 +65,7 @@
                     <span class="text-danger fs-6">{{$message}}</span>
                 @enderror 
                 </div>
-              
+               
                 <div class="form-group col-md-12">
                     <button class="btn-1" type="submit"  wire:loading.remove wire:target='save' >Submit Now <i class="fa fa-right-arrow-1"></i><span></span></button>
                     <button style="display: none" type="button" class="btn-1" disabled wire:loading wire:target='save'>Booking... <span> <i

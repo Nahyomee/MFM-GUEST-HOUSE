@@ -129,6 +129,19 @@
                     <div class="invalid-feedback">{{$message}}</div>
                     @enderror
                 </div>
+                <div class="form-group">
+                  <label for="">Payment Method</label>
+                  <select wire:model='payment_method'>
+                      <option value="">Choose Payment Method</option>
+                      <option value="pos">POS</option>
+                      <option value="bank transfer">Bank Transfer</option>
+                      <option value="cash">Cash</option>
+                      <option value="flutterwave">Flutterwave (Online)</option>
+                  </select>
+                  @error('payment_method')
+                  <span class="text-danger fs-6">{{$message}}</span>
+              @enderror 
+              </div>
                 <div class="modal-footer">
                 <button type="submit" class="btn btn-primary" wire:loading.remove>
                     {{$mode}}

@@ -157,41 +157,17 @@ Index
             <div class="swiper-container single-item-carousel">
                 <div class="swiper-wrapper">
                     <!-- Slide Item -->
+                    @foreach($rooms as $room)
                     <div class="swiper-slide">
-                        <div class="project-1-image" style="background-image: url({{asset('front/assets/images/resource/project-1.jpg')}});">
+                        <div class="project-1-image" style="background-image: url({{asset('storage/rooms/'.$room->images()->first()?->image)}});">
                             <div class="project-1-block">
                                 <span class="section_heading_title_small">MFM GUEST HOUSE</span>
-                                <h2 class="section_heading_title_big fs_50 mb_20">Rooms & Suites</h2>
-                                <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit
-                                    Adipiscing integer ultrices suspendisse varius etiam est
-                                    tempus nec vitae orci sodales.</p>
+                                <h2 class="section_heading_title_big fs_50 mb_20">{{$room->name}}</h2>
+                                <p class="mb-0">{{$room->description}}</p>
                             </div>
                         </div>
                     </div>
-                    <!-- Slide Item -->
-                    <div class="swiper-slide">
-                        <div class="project-1-image" style="background-image: url({{asset('front/assets/images/resource/project-2.jpg')}});">
-                            <div class="project-1-block">
-                                <span class="section_heading_title_small">MFM GUEST HOUSE</span>
-                                <h2 class="section_heading_title_big fs_50 mb_20">Rooms & Suites</h2>
-                                <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit
-                                    Adipiscing integer ultrices suspendisse varius etiam est
-                                    tempus nec vitae orci sodales.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide Item -->
-                    <div class="swiper-slide">
-                        <div class="project-1-image" style="background-image: url({{asset('front/assets/images/resource/project-3.jpg')}});">
-                            <div class="project-1-block">
-                                <span class="section_heading_title_small">MFM GUEST HOUSE</span>
-                                <h2 class="section_heading_title_big fs_50 mb_20">Rooms & Suites</h2>
-                                <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit
-                                    Adipiscing integer ultrices suspendisse varius etiam est
-                                    tempus nec vitae orci sodales.</p>
-                            </div>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
                 <div class="slider-nav-style-1 project-1-nav">
                     <div class="slider-control slider-button-prev hvr-zoom-1 hvr-zoom-1-primary"><span><i class="icon-3"></i></span></div>
@@ -222,39 +198,19 @@ Index
                     <div class="testimonial-1-shape-1"><img src="{{asset('front/assets/images/shape/pattern-1.png')}}" alt=""></div>
                     <div class="swiper-container two-item-carousel">
                         <div class="swiper-wrapper">
+                            @foreach($reviews as $review)
                             <!-- Slide Item -->
                             <div class="swiper-slide">
                                 <div class="testimonial-1-block">
                                     <div class="testimonial-1-quote-icon"><i class="icon-18"></i></div>
-                                    <p class="testimonial-1-review-desc">“I couldn’t have asked for a better experience. The rooms were cozy and clean, and the quiet surroundings made it the perfect place to reflect and unwind.”</p>
-                                    <h4 class="testimonial-1-name">Femi Balogun</h4>
+                                    <p class="testimonial-1-review-desc">{{$review->description}}</p>
+                                    <h4 class="testimonial-1-name">{{$review->user->name}}</h4>
                                     <div class="testimonial-1-author-thumb">
                                         <img src="{{asset('front/assets/images/resource/1.png')}}" alt="">
                                     </div>
                                 </div>
                             </div>
-                            <!-- Slide Item -->
-                            <div class="swiper-slide">
-                                <div class="testimonial-1-block">
-                                    <div class="testimonial-1-quote-icon"><i class="icon-18"></i></div>
-                                    <p class="testimonial-1-review-desc">“I was pleasantly surprised by how much I loved my stay here. The guest house is simple but comfortable, and the staff really go above and beyond to make you feel welcome.”</p>
-                                    <h4 class="testimonial-1-name">Sarah Johnson</h4>
-                                    <div class="testimonial-1-author-thumb">
-                                        <img src="{{asset('front/assets/images/resource/2.png')}}" alt="">
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Slide Item -->
-                            <div class="swiper-slide">
-                                <div class="testimonial-1-block">
-                                    <div class="testimonial-1-quote-icon"><i class="icon-18"></i></div>
-                                    <p class="testimonial-1-review-desc">“I attended a church event and stayed at the guest house for two nights. The rooms were lovely, and I enjoyed the peaceful gardens.”</p>
-                                    <h4 class="testimonial-1-name">Linda Orji</h4>
-                                    <div class="testimonial-1-author-thumb">
-                                        <img src="{{asset('front/assets/images/resource/3.png')}}" alt="">
-                                    </div>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>                            
                     </div>
                 </div>

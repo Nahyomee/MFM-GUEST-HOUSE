@@ -96,6 +96,9 @@ class BookedTable extends DataTableComponent
             Column::make("Discount", "discount")
                 ->sortable()
                 ->collapseAlways(),
+            Column::make("Payment method", "payment_method")
+                ->sortable()
+                ->collapseAlways(),
             Column::make("Amount paid", "amount_paid")
                 ->format(
                     fn($val, $row, Column $col) =>'₦'.Number::format($row->amount_paid, 2)

@@ -35,6 +35,11 @@ class Room extends Model
     {
         return $this->hasMany(Order::class);
     }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
     
      /**
      * Scope a query to only include available rooms.

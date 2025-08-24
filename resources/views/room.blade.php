@@ -30,9 +30,6 @@
                         <p class="mb_20">{{$room->facility}} </p>
                        
                       
-                        <h3 class="fs_40 mb_30">Cancellation</h3>
-                        <p class="mb_70">Est felis tempus nec vitae orci sodales Metus, velit nec at diam in sed. Massa dui ipsum ornare sagittis dolor sagittis amet odio est. Sit semper et velit fusce.</p>
-                        
                     </div>
                 </div>
                 <div class="col-lg-4">

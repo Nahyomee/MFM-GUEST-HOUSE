@@ -24,6 +24,7 @@ use App\Livewire\Guest\Request;
 use App\Livewire\Guest\Review;
 use App\Livewire\Guest\Services as GuestServices;
 use App\Models\Booking;
+use App\Models\Review as ModelsReview;
 use App\Models\Room as ModelsRoom;
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
@@ -31,10 +32,18 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function(){
     $rooms = ModelsRoom::inRandomOrder()->limit(4)->get();
-    return view('index', compact('rooms'));
+    //get 4 random reviews
+    $reviews = ModelsReview::inRandomOrder()->limit(4)->get();
+    return view('index', compact('rooms', 'reviews'));
 })->name('index');
-Route::view('/about-us', 'about')->name('about');
-Route::view('/rooms', 'rooms')->name('rooms');
+Route::get('/about-us', function(){
+    $reviews = ModelsReview::inRandomOrder()->limit(4)->get();
+    return view('about', compact('reviews'));
+})->name('about');
+Route::get('/rooms', function(){
+    $reviews = ModelsReview::inRandomOrder()->limit(4)->get();
+    return view('rooms', compact( 'reviews'));
+})->name('rooms');
 Route::view('/gallery', 'gallery')->name('gallery');
 Route::view('/contact', 'contact')->name('contact');
 Route::get('room/{room}', function(ModelsRoom $room){

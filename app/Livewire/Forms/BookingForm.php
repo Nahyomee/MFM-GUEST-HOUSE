@@ -6,6 +6,7 @@ use App\Jobs\ReservedJob;
 use App\Models\Booking;
 use App\Models\Room;
 use App\Models\User;
+use App\Service\BookingService;
 use App\Service\PaymentService;
 use Closure;
 use Illuminate\Auth\Events\Registered;
@@ -33,12 +34,14 @@ class BookingForm extends Form
     public  $discount = 0;
     public  $amount_paid = 0;
     public $message = '';
+    public $payment_method = '';
     
     public $mode = "";
 
     public function store()
     {
         $paymentService = new PaymentService();
+        $bookingService = new BookingService();
         $validated= $this->validate([
             'room' => ['required', 
                         Rule::in(Room::all()->pluck('id')->toArray()),
@@ -58,6 +61,7 @@ class BookingForm extends Form
             'phone' => ['required', 'string', 'max:255'],
             'country' => ['required', 'string', 'max:255'],
             'gender' => ['required', 'string', 'in:female,male'],
+            'payment_method' => ['required', 'string', 'in:pos,bank transfer,cash,flutterwave'],
             'dob' => ['required', 'date'],
             'id_type' => ['required', 'string', 'max:255'],
             'id_no' => ['required', 'string', 'max:255'],
@@ -110,51 +114,74 @@ class BookingForm extends Form
             }
             //encrypt id_type
             $validated['id_no'] = Crypt::encrypt($validated['id_no']);
-           
-            $txref = $paymentService->generateFlutterwaveReference();
-            $booking = Booking::create($validated + 
-                ['room_id' => $room->id, 'user_id' => $user->id, 
-                'status' => 'reserved', 'txref' => $txref]    
-            );
-            if($booking){/* 
-                $room->status = 'reserved';
-                $room->save(); */
-                if($this->mode == 'Reserve'){
-                    $booking->txref = '';
-                    $booking->save();
-                    ReservedJob::dispatch($booking);
+            $validated['room_id'] = $room->id;
+            $validated['user_id'] = $user->id;
+
+            if($this->mode == 'Reserve'){
+                $booking = $bookingService->reserveRoom($validated);
+                if($booking){
                     $this->reset();
                     $this->message = 'Room reserved. User can view his dashboard using his email and password: Password1!#';
                     return true;
-                }
-                
-                //make payment
-                $payload = [
-                    'price' => $validated['amount_paid'],
-                    'email' => $validated['email'],
-                    'name' => $validated['name'],
-                    'description' =>'Payment for booking of '.$room->name,
-                    'redirect_url' => route('booking.payment', ['booking' => $booking, 'redirect' => Crypt::encrypt(route('admin.dashboard'))])
-                ];
-                try {
-                    $paymentLink =  $paymentService->initialize($payload, $txref);
-                    $this->reset();
-                    return redirect($paymentLink);
-                } catch (\Throwable $th) {
-                    //if fail, room will be reserved. Admin can make payment in the reservation side.
-                    $booking->txref = '';
-                    $booking->save();
-                    ReservedJob::dispatch($booking);
-                    $this->message = 'Error making payment. Room reserved instead.';
+                }else{
+                    $user->removeRole('guest');
+                    $user->delete();
+                    $this->message = 'Error reserving room. Try again later.';
                     return false;
                 }
-
             }else{
-                //delete user
-                $user->removeRole('guest');
-                $user->delete();
-                return false;
+                //check if payment method is flutterwave
+                if($this->payment_method == 'flutterwave'){
+                    $txref = $paymentService->generateFlutterwaveReference();
+                    $validated['txref'] = $txref;
+                    $booking = Booking::create($validated + 
+                        ['status' => 'reserved']    
+                    );
+                    if($booking){                        
+                        //make payment
+                        $payload = [
+                            'price' => $validated['amount_paid'],
+                            'email' => $validated['email'],
+                            'name' => $validated['name'],
+                            'description' =>'Payment for booking of '.$room->name,
+                            'redirect_url' => route('booking.payment', ['booking' => $booking, 'redirect' => Crypt::encrypt(route('admin.dashboard'))])
+                        ];
+                        try {
+                            $paymentLink =  $paymentService->initialize($payload, $txref);
+                            $this->reset();
+                            return redirect($paymentLink);
+                        } catch (\Throwable $th) {
+                            //if fail, room will be reserved. Admin can make payment in the reservation side.
+                            $booking->txref = '';
+                            $booking->save();
+                            ReservedJob::dispatch($booking);
+                            $this->message = 'Error making payment. Room reserved instead.';
+                            return false;
+                        }
+
+                    }else{
+                        //delete user
+                        $user->removeRole('guest');
+                        $user->delete();
+                        return false;
+                    }
+                }else{
+                    $booking = $bookingService->bookOffline($validated);
+                    if($booking){
+                        $this->reset();
+                        $this->message = 'Room booked. User can view his dashboard using his email and password: Password1!#';
+                        return true;
+                    }else{
+                        $user->removeRole('guest');
+                        $user->delete();
+                        $this->message = 'Error booking room. Try again later.';
+                        return false;
+                    }
+                }
             }
+
+
+            
 
         }else{
             $this->message = 'Error creating user. Try again later.';

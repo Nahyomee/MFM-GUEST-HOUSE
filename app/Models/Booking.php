@@ -14,7 +14,7 @@ class Booking extends Model
 
     protected $fillable = ['user_id', 'room_id', 'id_type', 'id_no', 'check_in', 'check_out',
         'no_of_guests', 'discount', 'amount_paid', 'txref', 'status', 'payment_status', 'booked_status',
-        'checked_in_date', 'checked_out_date'
+        'checked_in_date', 'checked_out_date', 'payment_method'
     ];
 
     public function user()

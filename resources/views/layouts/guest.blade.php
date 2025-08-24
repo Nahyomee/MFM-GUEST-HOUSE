@@ -165,8 +165,7 @@
                     <div class="col-lg-3 col-md-6">
                         <div class="link-widget-1 mb_30">
                             <div class="footer-widget-title"><h4>Hours</h4></div>
-                            <p class="mb_25">Tincidunt neque pretium lectus <br>
-                                donec risus.</p>
+                            <p class="mb_25">We are open during these hours</p>
                             <p>Mon - Fri: 9:00AM - 6:00PM <br> Sat - Sun: 8:00AM - 4:00PM</p>
                         </div>
                     </div>

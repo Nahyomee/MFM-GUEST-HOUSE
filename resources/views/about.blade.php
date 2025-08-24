@@ -106,6 +106,7 @@ About us
                         <div class="testimonial-1-shape-1"><img src="{{asset('front/assets/images/shape/pattern-1.png')}}" alt=""></div>
                         <div class="swiper-container two-item-carousel">
                             <div class="swiper-wrapper">
+                                @foreach($reviews as $review)
                                 <!-- Slide Item -->
                                 <div class="swiper-slide">
                                     <div class="testimonial-1-block">
@@ -121,24 +122,14 @@ About us
                                 <div class="swiper-slide">
                                     <div class="testimonial-1-block">
                                         <div class="testimonial-1-quote-icon"><i class="icon-18"></i></div>
-                                        <p class="testimonial-1-review-desc">“I was pleasantly surprised by how much I loved my stay here. The guest house is simple but comfortable, and the staff really go above and beyond to make you feel welcome.”</p>
-                                        <h4 class="testimonial-1-name">Sarah Johnson</h4>
+                                        <p class="testimonial-1-review-desc">{{$review->description}}</p>
+                                        <h4 class="testimonial-1-name">{{$review->user->name}}</h4>
                                         <div class="testimonial-1-author-thumb">
                                             <img src="{{asset('front/assets/images/resource/2.png')}}" alt="">
                                         </div>
                                     </div>
                                 </div>
-                                <!-- Slide Item -->
-                                <div class="swiper-slide">
-                                    <div class="testimonial-1-block">
-                                        <div class="testimonial-1-quote-icon"><i class="icon-18"></i></div>
-                                        <p class="testimonial-1-review-desc">“I attended a church event and stayed at the guest house for two nights. The rooms were lovely, and I enjoyed the peaceful gardens.”</p>
-                                        <h4 class="testimonial-1-name">Linda Orji</h4>
-                                        <div class="testimonial-1-author-thumb">
-                                            <img src="{{asset('front/assets/images/resource/3.png')}}" alt="">
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>                            
                         </div>
                     </div>
