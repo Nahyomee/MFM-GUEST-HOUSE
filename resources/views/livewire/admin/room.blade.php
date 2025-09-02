@@ -93,7 +93,7 @@
                  <div class="invalid-feedback">{{$message}}</div>
                  @enderror
             </div>
-            @if($type == 'hostel')
+            @if(strtolower($type == 'hostel'))
             <div class="mb-3">
                 <label for="phone" class="form-label">Gender</label>
                 <select wire:model="form.gender" id="gender" class="form-control @error('form.gender') is-invalid @enderror"" type="text" name="gender">
